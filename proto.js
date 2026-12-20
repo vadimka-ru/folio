@@ -1,4 +1,4 @@
-// Live phone prototypes (RayPay): amount entry, welcome, OTP.
+// Live phone prototypes (AHA wallet): amount entry, welcome, OTP.
 // Cards on the canvas autoplay while visible; taps come in as `proto-tap`
 // events from the canvas (pointer capture swallows clicks there) and as
 // regular clicks inside the opened modal.
