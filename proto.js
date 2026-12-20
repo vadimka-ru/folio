@@ -370,6 +370,10 @@
     + '<span class="pv-kad-l"></span><span class="pv-kad-l s"></span><span class="pv-kad-l"></span><span class="pv-kad-face"></span></div>';
 
   // the app's chrome: navigation bar, keyboard with its QuickType bar, the page sheet
+  // home: the aha watermark behind the balance and the AHA wordmark, from the concept
+  const AV_WATERMARK = '<svg class="pv-wm" width="388" height="213" viewBox="0 0 388 213" fill="none" aria-hidden="true"><path d="M248.538 181.942C249.266 181.9 249.992 182.061 250.634 182.408C251.275 182.756 251.807 183.276 252.169 183.909C252.531 184.542 252.709 185.264 252.683 185.993C252.656 186.722 252.427 187.43 252.021 188.036C215.458 220.536 178.895 220.536 142.333 188.036C141.926 187.43 141.697 186.722 141.671 185.993C141.645 185.264 141.822 184.542 142.184 183.909C142.546 183.276 143.077 182.756 143.719 182.408C144.36 182.061 145.086 181.9 145.814 181.942C180.056 198.192 214.297 198.192 248.538 181.942ZM60.9375 72.2549C68.9397 72.2549 76.8637 73.8303 84.2568 76.8926C85.4988 77.407 86.7218 77.9629 87.9238 78.5566V76.1719H122.745V191.518H87.9238V187.826C86.7217 188.42 85.499 188.977 84.2568 189.491C76.8637 192.553 68.9398 194.13 60.9375 194.13C52.9352 194.13 45.0113 192.553 37.6182 189.491C30.225 186.429 23.5072 181.94 17.8486 176.281C12.1901 170.623 7.70107 163.905 4.63867 156.512C1.57633 149.119 5.49796e-05 141.195 0 133.192C-1.19245e-07 125.19 1.57628 117.265 4.63867 109.872C7.70107 102.479 12.1901 95.7611 17.8486 90.1025C23.5071 84.4441 30.225 79.9549 37.6182 76.8926C45.0113 73.8303 52.9353 72.2549 60.9375 72.2549ZM325.58 72.2549C335.029 72.2549 344.252 74.4496 352.567 78.5566V76.1719H387.823V191.518H352.567V187.826C344.252 191.933 335.029 194.13 325.58 194.13C309.419 194.13 293.919 187.709 282.491 176.281C271.063 164.853 264.643 149.354 264.643 133.192C264.643 117.031 271.063 101.531 282.491 90.1025C293.919 78.6747 309.419 72.255 325.58 72.2549ZM175.413 44.9814C181.989 42.3214 189.075 40.9151 196.306 40.915C211.082 40.915 225.254 46.7849 235.702 57.2334C246.151 67.6818 252.021 81.8536 252.021 96.6299V162.354H217.634V96.6299C217.634 91.0311 215.41 85.6611 211.451 81.7021C207.492 77.7432 202.122 75.5186 196.523 75.5186C190.925 75.5186 185.555 77.7432 181.596 81.7021C177.637 85.6611 175.413 91.0311 175.413 96.6299V162.354H140.592V0H175.413V44.9814ZM60.9375 106.205C57.3936 106.205 53.8845 106.904 50.6104 108.26C47.3363 109.616 44.3614 111.604 41.8555 114.109C39.3496 116.615 37.3611 119.59 36.0049 122.864C34.6487 126.138 33.9512 129.648 33.9512 133.192C33.9512 136.736 34.6487 140.245 36.0049 143.52C37.3611 146.794 39.3496 149.769 41.8555 152.274C44.3614 154.78 47.3363 156.768 50.6104 158.124C53.8845 159.48 57.3936 160.179 60.9375 160.179C64.4814 160.179 67.9905 159.48 71.2646 158.124C74.5387 156.768 77.5136 154.78 80.0195 152.274C82.5254 149.769 84.5139 146.794 85.8701 143.52C87.2263 140.245 87.9238 136.736 87.9238 133.192C87.9238 129.648 87.2263 126.138 85.8701 122.864C84.5139 119.59 82.5254 116.615 80.0195 114.109C77.5137 111.604 74.5387 109.616 71.2646 108.26C67.9905 106.904 64.4814 106.205 60.9375 106.205ZM325.58 106.205C318.423 106.205 311.559 109.049 306.498 114.109C301.437 119.17 298.594 126.035 298.594 133.192C298.594 140.35 301.437 147.214 306.498 152.274C311.559 157.335 318.423 160.179 325.58 160.179C332.737 160.179 339.602 157.335 344.663 152.274C349.724 147.214 352.567 140.349 352.567 133.192C352.567 126.035 349.724 119.17 344.663 114.109C339.602 109.048 332.737 106.205 325.58 106.205Z" fill="#A84500" fill-opacity="0.1"/></svg>';
+  const AV_LOGO = '<svg class="pv-logo" width="46" height="21" viewBox="0 0 46 21" fill="none" role="img" aria-label="AHA"><defs><linearGradient id="pvLogoG" x1="33.05" y1="0.59" x2="32.08" y2="20.06" gradientUnits="userSpaceOnUse"><stop stop-color="#FF8904"/><stop offset="1" stop-color="#F54900"/></linearGradient></defs>'
+    + '<path d="M40.5984 20.0657C40.5664 20.0657 40.5381 20.045 40.5287 20.0146L39.9564 18.1755C39.947 18.1451 39.9187 18.1244 39.8867 18.1244H35.504C35.4723 18.1244 35.4442 18.1448 35.4345 18.1749L34.8428 20.0152C34.8332 20.0453 34.8051 20.0657 34.7733 20.0657H29.8807C29.8291 20.0657 29.7938 20.0139 29.8129 19.9663L35.372 6.10234C35.3831 6.07476 35.41 6.05667 35.4398 6.05667H40.0523C40.0821 6.05667 40.1089 6.07469 40.12 6.10218L45.719 19.9661C45.7382 20.0138 45.7029 20.0657 45.6512 20.0657H40.5984ZM38.9717 14.8623C39.0221 14.8623 39.0573 14.8129 39.0406 14.7657L37.7745 11.194C37.7516 11.1294 37.6598 11.1294 37.6369 11.194L36.3709 14.7657C36.3542 14.8129 36.3894 14.8623 36.4397 14.8623H38.9717Z" fill="url(#pvLogoG)"/>' + '<path d="M24.5167 0.259047C24.5167 0.218994 24.5493 0.186523 24.5896 0.186523H29.1952C29.2355 0.186523 29.2682 0.218993 29.2682 0.259047V14.123C29.2682 14.1631 29.2355 14.1955 29.1952 14.1955H24.5896C24.5493 14.1955 24.5167 14.1631 24.5167 14.123V9.30487C24.5167 9.26481 24.484 9.23234 24.4437 9.23234H21.2877C21.2474 9.23234 21.2148 9.26481 21.2148 9.30487V14.123C21.2148 14.1631 21.1821 14.1955 21.1418 14.1955H16.5362C16.4959 14.1955 16.4633 14.1631 16.4633 14.123V0.259047C16.4633 0.218993 16.4959 0.186523 16.5362 0.186523H21.1418C21.1821 0.186523 21.2148 0.218993 21.2148 0.259047V4.85705C21.2148 4.89711 21.2474 4.92957 21.2877 4.92957H24.4437C24.484 4.92957 24.5167 4.89711 24.5167 4.85705V0.259047Z" fill="url(#pvLogoG)"/>' + '<path d="M10.7907 20.0657C10.7587 20.0657 10.7304 20.045 10.721 20.0146L10.1488 18.1755C10.1393 18.1451 10.1111 18.1244 10.0791 18.1244H5.69636C5.66462 18.1244 5.63652 18.1448 5.62686 18.1749L5.03516 20.0152C5.0255 20.0453 4.9974 20.0657 4.96566 20.0657H0.0730323C0.0214536 20.0657 -0.0138402 20.0139 0.00525668 19.9663L5.56437 6.10234C5.57542 6.07476 5.60227 6.05667 5.63214 6.05667H10.2446C10.2744 6.05667 10.3012 6.07469 10.3123 6.10218L15.9113 19.9661C15.9305 20.0138 15.8952 20.0657 15.8436 20.0657H10.7907ZM9.16406 14.8623C9.21438 14.8623 9.2496 14.8129 9.23288 14.7657L7.96686 11.194C7.94397 11.1294 7.85211 11.1294 7.82923 11.194L6.56321 14.7657C6.54648 14.8129 6.5817 14.8623 6.63202 14.8623H9.16406Z" fill="url(#pvLogoG)"/>' + '<path d="M16.5318 16.7635C16.2168 16.3391 16.5552 15.6034 16.9535 15.8447C18.2586 16.6311 20.2971 17.5206 22.8506 17.5206C25.4041 17.5206 27.4425 16.633 28.7476 15.8447C29.146 15.6053 29.4843 16.3391 29.1693 16.7635C28.0409 18.2837 26.0375 20.0666 22.8506 20.0666C19.6637 20.0666 17.6586 18.2837 16.5318 16.7635Z" fill="url(#pvLogoG)"/>' + '</svg>';
   function avChrome() {
     let steps = '<div class="pv-steps">';
     for (let i = 1; i <= 4; i++) steps += '<i></i>';
@@ -393,7 +397,7 @@
   function avScreens() {
     const s = (id, inner, extra) => '<section class="pv-s ' + (extra || '') + '" data-s="' + id + '">' + inner + '<i class="pv-shade"></i></section>';
     return [
-      s('activate', '<img class="pv-art" src="cases/wallet/activation/wallet.webp" alt="">'
+      s('activate', '<img class="pv-art pv-l" src="cases/wallet/activation/wallet-light.png" alt=""><img class="pv-art pv-d" src="cases/wallet/activation/wallet-dark.png" alt="">'
         + '<div class="pv-h1 pv-mid" style="top:432px">Activate e-wallet</div><div class="pv-sub pv-mid" style="top:468px">And get maximum benefit</div>'
 ),
       s('email', '<div class="pv-h1">Your email</div><div class="pv-sub">We’ll send a verification code to it</div>'
@@ -426,7 +430,7 @@
       s('wotp', '<div class="pv-h1">Enter 6-digit code</div><div class="pv-sub">We’ve sent you a verification code via SMS</div>'
         + '<div class="pv-accent" style="top:231px">+60 11 1000 0086</div>' + avBoxes(6, 'pv-boxes--6') + '<div class="pv-err">Invalid code</div>'
         + '<div class="pv-resend">Resend code in <span>30</span>s</div>'),
-      s('creating', '<img class="pv-art" src="cases/wallet/activation/hourglass.webp" alt="">'
+      s('creating', '<img class="pv-art pv-l" src="cases/wallet/activation/hourglass-light.png" alt=""><img class="pv-art pv-d" src="cases/wallet/activation/hourglass-dark.png" alt="">'
         + '<div class="pv-h1 pv-mid" style="top:432px">We’re getting your wallet ready</div><div class="pv-sub pv-mid" style="top:468px">Please don’t close the app</div>'
         + '<div class="pv-btn2 pv-bottom">' + avIco.chat + '<span>Support</span></div>'),
       s('pin', '<div class="pv-h1">Create user PIN</div>'
@@ -435,12 +439,14 @@
         + '<div class="pv-sub">Re-enter your 6-digit user PIN to confirm.</div>' + avBoxes(6, 'pv-boxes--pin') + '<div class="pv-err">PINs don’t match</div>'),
       s('faceid', '<div class="pv-face">' + avIco.face + '</div>'
         + '<div class="pv-h1 pv-mid" style="top:366px">Enable Face ID</div><div class="pv-sub pv-mid" style="top:402px">Log in and confirm payments faster with Face ID instead of your PIN.</div>'),
-      s('home', '<div class="pv-hero"></div>'
-        + '<div class="pv-ava"><i>M</i><span>Milana S.</span>' + avIco.chev + '</div>'
+      s('home', '<div class="pv-hero">' + AV_WATERMARK + '</div>'
+        + '<div class="pv-ava"><img src="cases/wallet/activation/avatar.png" alt=""><span>Milana S.</span>' + avIco.chev + '</div>'
         + '<span class="pv-glass" style="left:278px;top:59px">' + avIco.wallet + '</span><span class="pv-glass" style="left:330px;top:59px">' + avIco.gear + '</span>'
         + '<div class="pv-bal-l">Wallet balance · *2441</div><div class="pv-bal">RM 0.00</div>'
         + '<div class="pv-qa"><span>' + avIco.plus + 'Top up</span><span>' + avIco.send + 'Send</span><span>' + avIco.bills + 'Pay bills</span></div>'
-        + '<div class="pv-promo"><b>AHA</b><small>Get a card for online payments</small><span>Fasspay Virtual Card</span></div>'
+        + '<div class="pv-promo"><i class="pv-promo-bg pv-l" style="background-image:url(cases/wallet/activation/banner-light.png)"></i><i class="pv-promo-bg pv-d" style="background-image:url(cases/wallet/activation/banner-dark.png)"></i>'
+        + AV_LOGO + '<small>Get a card for online payments</small><span>Fasspay Virtual Card</span>'
+        + '<button type="button" class="pv-promo-x" data-k="promox" aria-label="Hide">' + avIco.close + '</button></div>'
         + '<div class="pv-tx"><b>Last transactions</b>' + avIco.chev + '<small>There are no transactions yet</small></div>'
         + '<div class="pv-tab"><span class="on">' + avIco.tabhome + '</span><span class="pv-tab-qr">' + avIco.qr + '</span><span>' + avIco.chat + '</span></div>'
         + '<div class="pv-toast">' + avIco.check + 'Your wallet is ready</div>', 'pv-s--home'),
@@ -479,7 +485,7 @@
     function settle() { if (pending) { const f = pending; pending = null; f(); } }
     function play(list, done) {
       const anims = list.filter((x) => x[0]).map(([el, frames, o]) =>
-        el.animate(frames, Object.assign({ duration: 480, easing: EASE, fill: 'forwards' }, o, reduceMotion ? { duration: 1 } : {})));
+        el.animate(frames, Object.assign({ duration: 480, easing: EASE, fill: 'both' }, o, reduceMotion ? { duration: 1 } : {})));
       const fin = () => { anims.forEach((a) => a.cancel()); if (done) done(); };
       pending = fin;
       Promise.all(anims.map((a) => a.finished)).then(() => { if (pending === fin) { pending = null; fin(); } }, () => {});
@@ -518,14 +524,14 @@
       prev.classList.remove('pv-on');
       prev.classList.add('pv-out');
       if (how === 'push') {
-        play([[prev, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + -D + 'px)', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)' }],
-          [next, [{ transform: 'translateX(' + D + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 440, delay: 90 }]], end);
+        play([[prev, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + -D + 'px)', opacity: 0 }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)' }],
+          [next, [{ transform: 'translateX(' + D + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 150 }]], end);
       } else if (how === 'pop') {
         // from where the back swipe let go, if it was a swipe
         const x = opts.x || 0, dur = opts.dur || 440;
         clearInline(prev, next);
-        play([[prev, [topAt(x), { transform: 'translateX(' + D + 'px)', opacity: 0 }], { duration: Math.min(260, dur), easing: 'cubic-bezier(.4,0,1,1)' }],
-          [next, [underAt(x), { transform: 'none', opacity: 1 }], { duration: dur, delay: x ? 0 : 90 }]], end);
+        play([[prev, [topAt(x), { transform: 'translateX(' + D + 'px)', opacity: 0 }], { duration: x ? Math.min(260, dur) : 200, easing: 'cubic-bezier(.4,0,1,1)' }],
+          [next, [underAt(x), { transform: 'none', opacity: 1 }], { duration: x ? dur : 420, delay: x ? 0 : 150 }]], end);
       } else if (how === 'cover') {
         next.classList.add('pv-top'); ph.classList.add('pv-cov');
         play([[next, [{ transform: 'translateY(844px)' }, { transform: 'none' }], { duration: 520 }]], end);
@@ -534,7 +540,8 @@
         play([[prev, [{ transform: 'none' }, { transform: 'translateY(844px)' }], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' }]], end);
       } else { // fade: the flow replaces its root (a waiting screen, the home screen)
         next.classList.add('pv-top');
-        play([[next, [{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.25,.8,.25,1)' }]], end);
+        play([[prev, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)' }],
+          [next, [{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 440, delay: 160, easing: 'cubic-bezier(.25,.8,.25,1)' }]], end);
       }
     }
     function go(id) { const from = cur; if (cur) hist.push(cur); show(id, modeFor(from, id, 1)); }
@@ -687,6 +694,7 @@
       if (k === 'navl') { const n = AV_NAV[cur]; if (n && n.left === 'close') go('home'); else back(); return; }
       if (k === 'camx') { back(); return; }
       if (k === 'sheetx') { closeSheet(); return; }
+      if (k === 'promox') { scr('home').classList.add('promo-off'); return; }
       if (k.startsWith('opt:')) {
         S.pick = k.slice(4);
         sheet.querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('sel', b.dataset.k === k));
@@ -721,6 +729,7 @@
       timers.forEach(clearTimeout); timers = [];
       S = { ok: { email: false, mykad: false, address: false }, email: '', code: '', busy: false, typing: false, photo: false, state: '', city: '', sheet: null, pick: '', pin: '' };
       ph.classList.remove('sheeted', 'pv-cov');
+      scr('home').classList.remove('promo-off');
       stack.querySelectorAll('.pv-s').forEach((el) => { el.classList.remove('pv-on', 'pv-out', 'pv-top', 'toasted', 'has-err', 'taken', 'st1', 'st2', 'snap', 'scan'); });
       stack.querySelectorAll('.pv-email').forEach((f) => f.classList.remove('focus'));
       hist = [];
