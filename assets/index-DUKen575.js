@@ -1985,6 +1985,21 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
   <div class="ph-home"></div>
 </div></div></div></figure>
 
+
+      <section class="ca-section" data-toc="activation" data-toc-label="Активация кошелька">
+        <h2>Активация кошелька</h2>
+        <p>Старый сценарий активации&nbsp;— шестьдесят шесть экранов&nbsp;— перерисовал в&nbsp;новом концепте и&nbsp;собрал одним живым прототипом: почта, код, фото MyKad, данные, адрес, создание кошелька, PIN и&nbsp;Face&nbsp;ID. Справа можно выбрать ветку&nbsp;— неверный код, нераспознанный документ или&nbsp;дополнительную проверку&nbsp;— и&nbsp;тему. Прототип сам идёт по&nbsp;шагам, а&nbsp;если нажать на&nbsp;экран, ждёт вас.</p>
+      </section>
+      <figure class="ca-figure wallet-live"><div class="pv-demo"><div class="ph-slot"><div class="ph ph--light pv" data-proto="activate"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
+  <div class="pv-stack"></div>
+  <div class="ph-home"></div>
+</div></div><div class="pv-ctrl">
+  <div><h4>Сценарий</h4><div class="pv-opts"><button data-sc="ok" class="on">Всё хорошо</button><button data-sc="code">Неверный код</button><button data-sc="manual">Документ не&nbsp;распознан</button><button data-sc="info">Нужна проверка</button></div></div>
+  <div><h4>Тема</h4><div class="pv-opts"><button data-theme="light" class="on">Светлая</button><button data-theme="dark">Тёмная</button></div></div>
+  <ol class="pv-flow"><li>Активация</li><li>Почта</li><li>Код из&nbsp;письма</li><li>Фото MyKad</li><li>Имя и&nbsp;номер MyKad</li><li>Адрес</li><li>Создание кошелька</li><li>PIN и&nbsp;Face&nbsp;ID</li><li>Главная</li></ol>
+  <button class="pv-restart" data-restart>Начать заново</button>
+</div></div></figure>
+
       <section class="ca-section" data-toc="process" data-toc-label="Как собирал">
         <h2>Как собирал</h2>
         <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека&nbsp;→ план&nbsp;→ сабагенты&nbsp;→ тесты&nbsp;→ ревью. Сначала&nbsp;— спека архитектуры: цели, модули, безопасность, что&nbsp;не&nbsp;делаем в&nbsp;этой итерации. Затем дорожная карта из&nbsp;шести планов, и&nbsp;у&nbsp;неё одно жёсткое правило:</p>

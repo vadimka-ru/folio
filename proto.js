@@ -285,7 +285,469 @@
     }, st);
   }
 
-  const INIT = { amount: initAmount, otp: initOtp, welcome: initWelcome };
+  // ---------- wallet activation: one phone, the whole flow ----------
+  // Email → code → MyKad photo → recognised data → address → SMS code → wallet
+  // creation → PIN → Face ID → home. Four scenarios pick the branches; the demo
+  // plays the next step whenever nobody has touched the phone for a while, so a
+  // visitor can take over at any screen and hand it back by letting go.
+  const AV = {
+    email: 'noreply@gmail.com',
+    name: 'MUHAMMAD ZIKRY BIN',
+    idnum: '990114565401',
+    states: ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Selangor'],
+    cities: ['Klang', 'Petaling Jaya', 'Shah Alam', 'Subang Jaya', 'Kajang', 'Selayang'],
+  };
+  const AV_STAGES = { activate: 0, email: 1, eotp: 2, mykad: 3, camera: 3, name: 4, idnum: 4, address: 5,
+    moment: 6, wotp: 6, creating: 6, moreinfo: 6, review: 6, pin: 7, pin2: 7, faceid: 7, home: 8 };
+  const AV_STEP = { email: 1, eotp: 1, mykad: 2, name: 3, idnum: 3, address: 4 };
+
+  const avIco = {
+    back: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg>',
+    close: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 12 12M13 1 1 13"/></svg>',
+    globe: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.2"/><path d="M1.8 10h16.4M10 1.8c2.2 2.3 3.3 5 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>',
+    help: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4.5A2.5 2.5 0 0 1 5.5 2h9A2.5 2.5 0 0 1 17 4.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V14h0a2 2 0 0 1-2-2V4.5Z"/><path d="M8 7.2a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1v.3" stroke-linecap="round"/><circle cx="10" cy="12.2" r=".4" fill="currentColor"/></svg>',
+    mail: '<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1" y="1" width="18" height="14" rx="3"/><path d="m2 3 8 6 8-6" stroke-linecap="round"/></svg>',
+    user: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="6" r="3.4"/><path d="M2.5 16.5c.8-3 3.4-4.8 6.5-4.8s5.7 1.8 6.5 4.8" stroke-linecap="round"/></svg>',
+    card: '<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="18" height="14" rx="3"/><path d="M4.5 6h4M4.5 9.5h7" stroke-linecap="round"/></svg>',
+    pin: '<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 19s6.8-6 6.8-11A6.8 6.8 0 0 0 1.2 8C1.2 13 8 19 8 19Z"/><circle cx="8" cy="8" r="2.4"/></svg>',
+    home: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.5 10 3l7 5.5V16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 16V8.5Z"/><path d="M8 17.5v-5h4v5"/></svg>',
+    camera: '<svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M1.5 6A2.5 2.5 0 0 1 4 3.5h2L7.5 1h5L14 3.5h2A2.5 2.5 0 0 1 18.5 6v8.5A2.5 2.5 0 0 1 16 17H4a2.5 2.5 0 0 1-2.5-2.5V6Z"/><circle cx="10" cy="10" r="3.4"/></svg>',
+    info: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.2"/><path d="M10 9v5" stroke-linecap="round"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg>',
+    search: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 4 4"/></svg>',
+    check: '<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 7.5 5 5 10-11"/></svg>',
+    chev: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>',
+    flip: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 9a6.5 6.5 0 0 1-11.6 4M2.5 9a6.5 6.5 0 0 1 11.6-4"/><path d="M14.5 1.5v3.8h-3.8M3.5 16.5v-3.8h3.8"/></svg>',
+    del: '<svg width="24" height="17" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8 6-8Z"/><path d="m13 7 6 6m0-6-6 6" stroke-linecap="round"/></svg>',
+    face: '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V8a5 5 0 0 1 5-5h4M28 3h4a5 5 0 0 1 5 5v4M37 28v4a5 5 0 0 1-5 5h-4M12 37H8a5 5 0 0 1-5-5v-4M14 14v3M26 14v3M20 14v8h-2M14 27c3.5 3 8.5 3 12 0"/></svg>',
+    plus: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg>',
+    send: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V3M4 9l6-6 6 6"/></svg>',
+    bills: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>',
+    gear: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="2.6"/><path d="M10 1.5l1.6 2.3 2.7-.7.6 2.7 2.6 1-1.2 2.5 1.2 2.5-2.6 1-.6 2.7-2.7-.7L10 18.5l-1.6-2.3-2.7.7-.6-2.7-2.6-1L3.7 10 2.5 7.5l2.6-1 .6-2.7 2.7.7L10 1.5Z" stroke-linejoin="round"/></svg>',
+    wallet: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4" width="16" height="13" rx="3"/><path d="M2 8h16M5 4l8-2.5L14 4"/></svg>',
+    qr: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 7V4a2 2 0 0 1 2-2h3M15 2h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M7 20H4a2 2 0 0 1-2-2v-3M6 11h10"/></svg>',
+    chat: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4.5A2.5 2.5 0 0 1 5.5 2h9A2.5 2.5 0 0 1 17 4.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V14a2 2 0 0 1-2-2V4.5Z"/></svg>',
+  };
+
+  function avKeypad() {
+    let h = '<div class="ph-keypad pv-keys">';
+    for (let i = 1; i <= 9; i++) h += '<button class="pk" data-k="' + i + '">' + i + '</button>';
+    return h + '<button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button>'
+      + '<button class="pk pk--ghost" data-k="del" aria-label="Стереть">' + avIco.del + '</button></div>';
+  }
+  const avGlass = (k, ico, x) => '<button class="pv-glass" data-k="' + k + '" style="left:' + x + 'px">' + ico + '</button>';
+  function avHead(step, left) {
+    let bar = '';
+    if (step) { bar = '<div class="pv-steps">'; for (let i = 1; i <= 4; i++) bar += '<i' + (i <= step ? ' class="on"' : '') + '></i>'; bar += '</div>'; }
+    return avGlass('back', left === 'close' ? avIco.close : avIco.back, 16) + bar
+      + (step ? avGlass('noop', avIco.globe, 278) : '') + (left === 'close' ? '' : avGlass('noop', avIco.help, 330));
+  }
+  const avField = (cls, ico, label, val, ph) => '<div class="pv-field ' + cls + '"><span class="pv-fico">' + ico + '</span>'
+    + '<span class="pv-flabel">' + label + '</span><span class="pv-line"><span class="pv-fval">' + (val || '') + '</span><i class="pv-caret"></i>'
+    + '<span class="pv-fph">' + (ph || '') + '</span></span></div>';
+  const avBoxes = (n, cls) => { let h = '<div class="pv-boxes ' + (cls || '') + '">'; for (let i = 0; i < n; i++) h += '<i></i>'; return h + '</div>'; };
+  const avMyKad = () => '<div class="pv-kad"><b>MALAYSIA</b><span class="pv-kad-chip"></span><span class="pv-kad-num">990114-56-5401</span>'
+    + '<span class="pv-kad-l"></span><span class="pv-kad-l s"></span><span class="pv-kad-l"></span><span class="pv-kad-face"></span></div>';
+
+  function avScreens() {
+    const s = (id, inner, extra) => '<section class="pv-s ' + (extra || '') + '" data-s="' + id + '">' + inner + '</section>';
+    return [
+      s('activate', avHead(0, 'back')
+        + '<img class="pv-art" src="cases/wallet/activation/wallet.webp" alt="">'
+        + '<div class="pv-h1 pv-mid" style="top:432px">Activate e-wallet</div><div class="pv-sub pv-mid" style="top:468px">And get maximum benefit</div>'
+        + '<button class="pv-cta" data-k="next" style="top:668px">Activate e-wallet</button>'
+        + '<div class="pv-legal">By continuing, you agree to the <em>Terms of Use</em> and <em>Privacy Policy</em></div>'),
+      s('email', avHead(1)
+        + '<div class="pv-h1">Your email</div><div class="pv-sub">We’ll send a verification code to it</div>'
+        + '<button class="pv-fbtn" data-k="field">' + avField('pv-email', avIco.mail, 'Email', '', 'Enter your email') + '</button>'
+        + '<button class="pv-cta off" data-k="next">Get code</button>'),
+      s('eotp', avHead(1)
+        + '<div class="pv-h1">Verification code</div><div class="pv-sub">We’ve sent a verification code to your email. Check “Spam” folder if needed</div>'
+        + '<div class="pv-accent" style="top:255px">test@email.com</div>' + avBoxes(4) + '<div class="pv-err">Invalid code</div>'
+        + '<div class="pv-resend">Resend code in <span>59</span>s</div><button class="pv-chip" data-k="fill">1234</button>' + avKeypad()),
+      s('mykad', avHead(2)
+        + '<div class="pv-h1 pv-kad-title">Provide a photo of the front of your MyKad</div>'
+        + '<div class="pv-kad-wrap">' + avMyKad() + '</div>'
+        + '<button class="pv-btn2" data-k="photo">' + avIco.camera + '<span>Take a photo</span></button>'
+        + '<div class="pv-req"><div class="pv-req-h">' + avIco.info + '<b>Please follow these requirements</b></div>'
+        + '<p>•&nbsp; Photo is clear and in focus<br>•&nbsp; Entire document and text are visible<br>•&nbsp; Picture is taken from the original document</p></div>'
+        + '<button class="pv-cta off" data-k="next">Next</button>'),
+      s('camera', avGlass('back', avIco.close, 16)
+        + '<div class="pv-cam-hint">Place the front of your MyKad inside the frame</div>'
+        + '<div class="pv-cam-frame">' + avMyKad() + '</div>'
+        + '<button class="pv-shutter" data-k="shutter" aria-label="Сфотографировать"></button>'
+        + '<span class="pv-glass pv-flip">' + avIco.flip + '</span><i class="pv-flash"></i>', 'pv-s--cam'),
+      s('name', avHead(3)
+        + '<div class="pv-h1">Your full name</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
+        + avField('pv-name', avIco.user, 'Full name', '', '') + '<div class="pv-warn"></div>'
+        + '<button class="pv-cta" data-k="next">Next</button>'),
+      s('idnum', avHead(3)
+        + '<div class="pv-h1">Your MyKad number</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
+        + avField('pv-idnum', avIco.card, 'MyKad number', '', 'YYMMDD-PB-###G')
+        + '<div class="pv-warn">Sorry, we couldn’t recognize your data, please enter it manually</div>'
+        + '<button class="pv-cta" data-k="next">Next</button>' + avKeypad()),
+      s('address', avHead(4)
+        + '<div class="pv-h1">Your home address</div><div class="pv-sub">Please tell us where you live.</div>'
+        + '<div class="pv-addr">'
+        + '<button class="pv-fbtn" data-k="state">' + avField('pv-state', avIco.pin, 'State', '', 'Select state') + '</button>'
+        + '<button class="pv-fbtn" data-k="city">' + avField('pv-city', avIco.pin, 'City', '', 'Select city') + '</button>'
+        + avField('pv-street', avIco.home, 'Street, house number', 'No. 5, Jalan SS 2/24', '')
+        + avField('pv-post', avIco.mail, 'Postcode', '47300', '') + '</div>'
+        + '<button class="pv-cta off" data-k="next">Next</button>'
+        + '<div class="pv-dim"></div><div class="pv-sheet"><div class="pv-sheet-head">' + avGlass('sheetx', avIco.close, 16) + '<b></b></div>'
+        + '<div class="pv-search">' + avIco.search + '<span></span></div><div class="pv-list"></div>'
+        + '<button class="pv-cta off" data-k="pick">Select</button></div>'),
+      s('moment', '<div class="pv-spin"></div><div class="pv-h1 pv-mid" style="top:452px">Just a moment!</div>'
+        + '<div class="pv-sub pv-mid" style="top:488px">Your request is being processed. This may take some time.</div>'),
+      s('wotp', avHead(0)
+        + '<div class="pv-h1">Enter 6-digit code</div><div class="pv-sub">We’ve sent you a verification code via SMS</div>'
+        + '<div class="pv-accent" style="top:231px">+60 11 1000 0086</div>' + avBoxes(6, 'pv-boxes--6')
+        + '<div class="pv-resend">Resend code in <span>30</span>s</div><button class="pv-chip pv-chip--6" data-k="fill">123456</button>' + avKeypad()),
+      s('creating', '<img class="pv-art" src="cases/wallet/activation/hourglass.webp" alt="">'
+        + '<div class="pv-h1 pv-mid" style="top:432px">We’re getting your wallet ready</div><div class="pv-sub pv-mid" style="top:468px">Please don’t close the app</div>'
+        + '<div class="pv-btn2 pv-bottom">' + avIco.chat + '<span>Support</span></div>'),
+      s('moreinfo', '<img class="pv-art" src="cases/wallet/activation/moreinfo.webp" alt="">'
+        + '<div class="pv-h1 pv-mid" style="top:432px">We need more information</div><div class="pv-sub pv-mid" style="top:468px">Tell us about your job, income, and how you’ll use the wallet.</div>'
+        + '<button class="pv-cta" data-k="next" style="top:672px">Go to the form</button><div class="pv-btn2 pv-bottom pv-bottom--low">' + avIco.chat + '<span>Support</span></div>'),
+      s('review', '<img class="pv-art" src="cases/wallet/activation/review.webp" alt="">'
+        + '<div class="pv-h1 pv-mid" style="top:432px">Review in progress</div><div class="pv-sub pv-mid" style="top:468px">We’re verifying your information. This usually takes a few minutes to a few days in rare cases. We’ll notify you once it’s ready.</div>'
+        + '<div class="pv-btn2 pv-bottom">' + avIco.chat + '<span>Support</span></div>'),
+      s('pin', avHead(0, 'close') + '<div class="pv-h1">Create user PIN</div>'
+        + '<div class="pv-sub">Set up your 6-digit user PIN for wallet authentication purposes.</div>' + avBoxes(6, 'pv-boxes--pin') + avKeypad()),
+      s('pin2', avHead(0, 'close') + '<div class="pv-h1">Confirm user PIN</div>'
+        + '<div class="pv-sub">Re-enter your 6-digit user PIN to confirm.</div>' + avBoxes(6, 'pv-boxes--pin') + avKeypad()),
+      s('faceid', avGlass('next', avIco.close, 16) + '<div class="pv-face">' + avIco.face + '</div>'
+        + '<div class="pv-h1 pv-mid" style="top:366px">Enable Face ID</div><div class="pv-sub pv-mid" style="top:402px">Log in and confirm payments faster with Face ID instead of your PIN.</div>'
+        + '<button class="pv-cta" data-k="faceid" style="top:668px">Enable Face ID</button><button class="pv-link" data-k="next">Not now</button>'),
+      s('home', '<div class="pv-hero"></div>'
+        + '<div class="pv-ava"><i>M</i><span>Milana S.</span>' + avIco.chev + '</div>'
+        + '<span class="pv-glass" style="left:278px;top:59px">' + avIco.wallet + '</span><span class="pv-glass" style="left:330px;top:59px">' + avIco.gear + '</span>'
+        + '<div class="pv-bal-l">Wallet balance · *2441</div><div class="pv-bal">RM 0.00</div>'
+        + '<div class="pv-qa"><span>' + avIco.plus + 'Top up</span><span>' + avIco.send + 'Send</span><span>' + avIco.bills + 'Pay bills</span></div>'
+        + '<div class="pv-promo"><b>AHA</b><small>Get a card for online payments</small><span>Fasspay Virtual Card</span></div>'
+        + '<div class="pv-tx"><b>Last transactions</b>' + avIco.chev + '<small>There are no transactions yet</small></div>'
+        + '<div class="pv-tab"><span class="on">' + avIco.home + '</span><span class="pv-tab-qr">' + avIco.qr + '</span><span>' + avIco.chat + '</span></div>'
+        + '<div class="pv-toast">' + avIco.check + 'Your wallet is ready</div>', 'pv-s--home'),
+    ].join('');
+  }
+
+  function initActivate(ph) {
+    const figure = ph.closest('.pv-demo') || ph.parentElement;
+    const stack = ph.querySelector('.pv-stack');
+    stack.innerHTML = avScreens();
+    const scr = (id) => stack.querySelector('[data-s="' + id + '"]');
+    const q = (id, sel) => scr(id).querySelector(sel);
+    const ctrl = figure.querySelector('.pv-ctrl');
+
+    let S; // flow state
+    let cur = null;
+    let hist = [];
+    let timers = [];
+    let scenario = 'ok';
+    let enteredAt = 0;
+    const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+
+    function show(id, dir) {
+      const prev = cur ? scr(cur) : null;
+      const next = scr(id);
+      if (prev === next) return;
+      stack.querySelectorAll('.pv-s').forEach((el) => { if (el !== prev && el !== next) el.className = el.className.replace(/ ?pv-(on|left|right)/g, ''); });
+      next.classList.remove('pv-left', 'pv-right', 'pv-on');
+      next.classList.add(dir < 0 ? 'pv-left' : 'pv-right', 'pv-snap');
+      void next.offsetWidth;
+      next.classList.remove('pv-snap', 'pv-left', 'pv-right');
+      next.classList.add('pv-on');
+      if (prev) { prev.classList.remove('pv-on'); prev.classList.add(dir < 0 ? 'pv-right' : 'pv-left'); }
+      cur = id;
+      enteredAt = Date.now();
+      enter(id);
+      if (ctrl) {
+        const stage = AV_STAGES[id];
+        ctrl.querySelectorAll('.pv-flow li').forEach((li, i) => {
+          li.classList.toggle('done', i < stage);
+          li.classList.toggle('now', i === stage);
+        });
+      }
+    }
+    function go(id) { if (cur) hist.push(cur); show(id, 1); }
+    function back() {
+      if (!hist.length) return;
+      let id = hist.pop();
+      while (id === 'camera' || id === 'moment' || id === 'creating') id = hist.pop() || 'activate';
+      show(id, -1);
+    }
+
+    // ---- per-screen rendering ----
+    function setField(f, val) {
+      f.querySelector('.pv-fval').textContent = val;
+      f.classList.toggle('has', !!val);
+    }
+    function boxes(id, n, err) {
+      q(id, '.pv-boxes').querySelectorAll('i').forEach((b, i) => {
+        b.classList.toggle('filled', i < n);
+        b.classList.toggle('active', i === n && !err);
+      });
+      q(id, '.pv-boxes').classList.toggle('err', !!err);
+    }
+    const fmtId = (d) => d.length <= 6 ? d : d.length <= 8 ? d.slice(0, 6) + '-' + d.slice(6) : d.slice(0, 6) + '-' + d.slice(6, 8) + '-' + d.slice(8);
+    function cta(id, on, sel) { q(id, sel || '.pv-cta').classList.toggle('off', !on); }
+
+    function enter(id) {
+      const e = scr(id);
+      if (id === 'email') { setField(q('email', '.pv-field'), S.email); q('email', '.pv-field').classList.toggle('focus', !!S.email); cta('email', !!S.email); }
+      if (id === 'eotp') { S.code = ''; S.err = false; boxes('eotp', 0); e.classList.remove('has-err'); }
+      if (id === 'mykad') {
+        e.classList.toggle('taken', S.photo);
+        q('mykad', '.pv-kad-title').textContent = S.photo ? 'Ensure your document is clear, with no blur or glare' : 'Provide a photo of the front of your MyKad';
+        q('mykad', '.pv-btn2 span').textContent = S.photo ? 'Retake a photo' : 'Take a photo';
+        cta('mykad', S.photo);
+      }
+      if (id === 'name') {
+        const miss = scenario === 'manual';
+        setField(q('name', '.pv-field'), S.name);
+        q('name', '.pv-warn').textContent = '';
+        cta('name', !!S.name);
+        if (miss && !S.name) { // nothing recognised: the name is typed in
+          S.name = ''; let i = 0;
+          const tick = () => { if (cur !== 'name') return; S.name = AV.name.slice(0, ++i); setField(q('name', '.pv-field'), S.name); if (i < AV.name.length) later(tick, 45); else cta('name', true); };
+          q('name', '.pv-field').classList.add('focus'); later(tick, 500);
+        }
+      }
+      if (id === 'idnum') {
+        e.classList.toggle('manual', scenario === 'manual');
+        setField(q('idnum', '.pv-field'), fmtId(S.id));
+        q('idnum', '.pv-field').classList.toggle('focus', scenario === 'manual');
+        cta('idnum', S.id.length === 12);
+      }
+      if (id === 'address') renderAddr();
+      if (id === 'moment') later(() => cur === 'moment' && go('wotp'), 1700);
+      if (id === 'wotp') { S.code = ''; boxes('wotp', 0); }
+      if (id === 'creating') later(() => { if (cur !== 'creating') return; go(scenario === 'info' && !S.reviewed ? 'moreinfo' : 'pin'); }, 2300);
+      if (id === 'review') later(() => { if (cur !== 'review') return; S.reviewed = true; toast('Verification passed'); later(() => cur === 'review' && go('pin'), 1200); }, 2600);
+      if (id === 'pin' || id === 'pin2') { S.code = ''; boxes(id, 0); }
+      if (id === 'home') later(() => cur === 'home' && scr('home').classList.add('toasted'), 500);
+    }
+    function toast(text) {
+      const t = scr(cur).querySelector('.pv-toast') || (() => { const d = document.createElement('div'); d.className = 'pv-toast'; scr(cur).appendChild(d); return d; })();
+      t.innerHTML = avIco.check + text;
+      scr(cur).classList.add('toasted');
+    }
+
+    // address + bottom sheet
+    function renderAddr() {
+      const a = scr('address');
+      setField(q('address', '.pv-state'), S.state);
+      setField(q('address', '.pv-city'), S.city);
+      a.classList.toggle('st1', !!S.state);
+      a.classList.toggle('st2', !!S.city);
+      cta('address', !!S.city, ':scope > .pv-cta');
+    }
+    function openSheet(kind) {
+      const a = scr('address');
+      S.sheet = kind; S.pick = '';
+      a.querySelector('.pv-sheet-head b').textContent = kind === 'state' ? 'State' : 'City';
+      a.querySelector('.pv-search span').textContent = kind === 'state' ? 'Search state' : 'Search city';
+      a.querySelector('.pv-list').innerHTML = (kind === 'state' ? AV.states : AV.cities)
+        .map((v) => '<button data-k="opt:' + v + '">' + v + '<i>' + avIco.check + '</i></button>').join('');
+      a.querySelector('.pv-sheet .pv-cta').classList.add('off');
+      a.classList.add('sheet');
+    }
+    function closeSheet() { scr('address').classList.remove('sheet'); S.sheet = null; }
+
+    // ---- input ----
+    function digit(k) {
+      const id = cur;
+      if (id === 'eotp' || id === 'wotp' || id === 'pin' || id === 'pin2') {
+        const n = id === 'eotp' ? 4 : 6;
+        if (S.busy) return;
+        if (k === 'fill') { autofill(id === 'eotp' ? '1234' : '123456'); return; }
+        if (k === 'del') { S.code = S.code.slice(0, -1); boxes(id, S.code.length); return; }
+        if (!/^\d$/.test(k) || S.code.length >= n) return;
+        if (S.err) { S.err = false; scr(id).classList.remove('has-err'); }
+        S.code += k; boxes(id, S.code.length);
+        if (S.code.length < n) return;
+        S.busy = true;
+        if (id === 'eotp' && S.code !== '1234') {
+          later(() => { S.err = true; boxes('eotp', 4, true); scr('eotp').classList.add('has-err'); }, 250);
+          later(() => { S.busy = false; S.code = ''; boxes('eotp', 0, true); }, 1300);
+          return;
+        }
+        if (id === 'pin2' && S.code !== S.pin) {
+          later(() => { boxes('pin2', 6, true); }, 200);
+          later(() => { S.busy = false; S.code = ''; boxes('pin2', 0); }, 1100);
+          return;
+        }
+        if (id === 'pin') S.pin = S.code;
+        later(() => q(id, '.pv-boxes').classList.add('ok'), 150);
+        later(() => {
+          S.busy = false; q(id, '.pv-boxes').classList.remove('ok');
+          go(id === 'eotp' ? 'mykad' : id === 'wotp' ? 'creating' : id === 'pin' ? 'pin2' : 'faceid');
+        }, 800);
+        return;
+      }
+      if (id === 'idnum' && scenario === 'manual') {
+        if (k === 'del') S.id = S.id.slice(0, -1);
+        else if (/^\d$/.test(k) && S.id.length < 12) S.id += k;
+        else return;
+        setField(q('idnum', '.pv-field'), fmtId(S.id));
+        cta('idnum', S.id.length === 12);
+      }
+    }
+    async function autofill(code) {
+      for (const d of code) {
+        if (!S || S.busy) return;
+        press(scr(cur).querySelector('.pk[data-k="' + d + '"]'));
+        digit(d);
+        await sleep(150);
+      }
+    }
+    function typeEmail() {
+      if (S.email) return;
+      const f = q('email', '.pv-field');
+      f.classList.add('focus');
+      let i = 0;
+      const tick = () => {
+        if (cur !== 'email') return;
+        S.email = AV.email.slice(0, ++i); setField(f, S.email);
+        if (i < AV.email.length) later(tick, 55); else cta('email', true);
+      };
+      tick();
+    }
+
+    function key(k) {
+      if (!S) return;
+      if (k === 'noop') return;
+      if (k === 'back') { if (cur === 'camera') { back(); return; } if (S.sheet) { closeSheet(); return; } back(); return; }
+      if (k === 'sheetx') { closeSheet(); return; }
+      if (cur === 'address' && k.startsWith('opt:')) {
+        S.pick = k.slice(4);
+        scr('address').querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('sel', b.dataset.k === k));
+        scr('address').querySelector('.pv-sheet .pv-cta').classList.remove('off');
+        return;
+      }
+      if (k === 'pick') { if (!S.pick) return; if (S.sheet === 'state') { S.state = S.pick; S.city = ''; } else S.city = S.pick; closeSheet(); renderAddr(); return; }
+      if (k === 'state') { openSheet('state'); return; }
+      if (k === 'city') { if (S.state) openSheet('city'); return; }
+      if (k === 'field') { typeEmail(); return; }
+      if (k === 'photo') { go('camera'); return; }
+      if (k === 'shutter') {
+        scr('camera').classList.add('snap');
+        later(() => { scr('camera').classList.remove('snap'); S.photo = true; back(); }, 450);
+        return;
+      }
+      if (k === 'faceid') { scr('faceid').classList.add('scan'); later(() => { scr('faceid').classList.remove('scan'); go('home'); }, 1200); return; }
+      if (k === 'next') {
+        const nextOf = { activate: 'email', email: 'eotp', mykad: 'name', name: 'idnum', idnum: 'address', address: 'moment',
+          moreinfo: 'review', faceid: 'home' };
+        if (cur === 'email' && !S.email) return;
+        if (nextOf[cur]) go(nextOf[cur]);
+        return;
+      }
+      digit(k);
+    }
+
+    function reset(sc) {
+      timers.forEach(clearTimeout); timers = [];
+      if (sc) scenario = sc;
+      S = { email: '', code: '', err: false, busy: false, photo: false, name: scenario === 'manual' ? '' : AV.name,
+        id: scenario === 'manual' ? '' : AV.idnum, state: '', city: '', sheet: null, pick: '', pin: '', reviewed: false };
+      stack.querySelectorAll('.pv-s').forEach((el) => { el.classList.remove('pv-on', 'pv-left', 'pv-right', 'sheet', 'toasted', 'has-err', 'taken', 'st1', 'st2', 'snap', 'scan'); });
+      stack.querySelectorAll('.pv-field').forEach((f) => f.classList.remove('focus'));
+      hist = []; cur = null;
+      show('activate', 1);
+      if (ctrl) ctrl.querySelectorAll('[data-sc]').forEach((b) => b.classList.toggle('on', b.dataset.sc === scenario));
+    }
+
+    // ---- the demo: one step at a time, only while nobody is touching the phone ----
+    async function tap(sel) {
+      const el = typeof sel === 'string' ? scr(cur).querySelector(sel) : sel;
+      if (!el || el.classList.contains('off')) return;
+      press(el);
+      key(el.dataset.k);
+    }
+    async function demoStep() {
+      switch (cur) {
+        case 'activate': return tap('.pv-cta'), 900;
+        case 'email': if (!S.email) { key('field'); return 1600; } return tap('.pv-cta'), 900;
+        case 'eotp':
+          if (scenario === 'code' && !S.triedWrong) { S.triedWrong = true; for (const d of '4815') { press(q('eotp', '.pk[data-k="' + d + '"]')); digit(d); await sleep(260); } return 2000; }
+          tap('.pv-chip'); return 1900;
+        case 'mykad': if (!S.photo) return tap('.pv-btn2'), 1100; return tap('.pv-cta'), 900;
+        case 'camera': return tap('.pv-shutter'), 1400;
+        case 'name': return S.name.length === AV.name.length ? (tap('.pv-cta'), 900) : 600;
+        case 'idnum':
+          if (scenario === 'manual' && S.id.length < 12) {
+            const d = AV.idnum[S.id.length]; press(q('idnum', '.pk[data-k="' + d + '"]')); digit(d); return 170;
+          }
+          return tap('.pv-cta'), 900;
+        case 'address': {
+          const a = scr('address');
+          if (S.sheet) {
+            const want = S.sheet === 'state' ? 'Selangor' : 'Petaling Jaya';
+            if (S.pick !== want) return tap(a.querySelector('.pv-list [data-k="opt:' + want + '"]')), 700;
+            return tap(a.querySelector('.pv-sheet .pv-cta')), 900;
+          }
+          if (!S.state) return tap(a.querySelector('[data-k="state"]')), 900;
+          if (!S.city) return tap(a.querySelector('[data-k="city"]')), 900;
+          return tap(a.querySelector(':scope > .pv-cta')), 900;
+        }
+        case 'wotp': tap('.pv-chip'); return 2000;
+        case 'moreinfo': return tap('.pv-cta'), 900;
+        case 'pin': case 'pin2':
+          if (S.busy) return 400;
+          { const d = '147258'[S.code.length]; press(q(cur, '.pk[data-k="' + d + '"]')); digit(d); return 230; }
+        case 'faceid': return tap('.pv-cta'), 1800;
+        case 'home': await sleep(4200); if (cur === 'home') reset(); return 600;
+        default: return 500; // screens that move on by themselves
+      }
+    }
+    const st = { visible: false, lastUser: 0, gen: 0 };
+    const idle = () => Date.now() - st.lastUser > 6000;
+    async function loop(gen) {
+      await sleep(900);
+      while (gen === st.gen && st.visible) {
+        if (!idle() || reduceMotion || S.busy) { await sleep(400); continue; }
+        // every new screen stays up long enough to be read before the demo acts on it
+        const dwell = 2000 - (Date.now() - enteredAt);
+        if (dwell > 0) { await sleep(dwell); continue; }
+        const wait = await demoStep();
+        // short beats for keypad presses, a readable pause after every real step
+        await sleep(wait < 400 ? wait : (wait || 600) + 700);
+      }
+    }
+    watch(ph, (active) => {
+      st.visible = active;
+      ph.classList.toggle('live', active);
+      if (active) loop(++st.gen); else st.gen++;
+    });
+    bindTaps(ph, key, st);
+
+    // resend countdowns tick while visible
+    setInterval(() => {
+      if (!st.visible || !S) return;
+      ['eotp', 'wotp'].forEach((id) => {
+        const el = q(id, '.pv-resend span');
+        let v = +el.textContent - 1; if (v < 1) v = id === 'eotp' ? 59 : 30;
+        el.textContent = v;
+      });
+    }, 1000);
+
+    // controls beside the phone: scenario, theme, restart
+    if (ctrl) ctrl.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.sc) { st.lastUser = 0; reset(b.dataset.sc); }
+      if (b.dataset.theme) {
+        const dark = b.dataset.theme === 'dark';
+        ph.classList.toggle('ph--dark', dark); ph.classList.toggle('ph--light', !dark);
+        ctrl.querySelectorAll('[data-theme]').forEach((x) => x.classList.toggle('on', x === b));
+      }
+      if (b.dataset.restart != null) { st.lastUser = 0; reset(); }
+    });
+    ph._av = { show: (id) => show(id, 1), key, reset, pause: () => { st.lastUser = Date.now() + 1e9; } };
+    reset('ok');
+  }
+
+  const INIT = { amount: initAmount, otp: initOtp, welcome: initWelcome, activate: initActivate };
 
   function fitModal(root) {
     const stage = root.querySelector('.proto-modal-stage');
