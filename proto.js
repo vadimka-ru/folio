@@ -285,11 +285,13 @@
     }, st);
   }
 
-  // ---------- wallet activation: one phone, the whole flow ----------
+  // ---------- wallet activation: one phone, the whole flow, clicked through by hand ----------
   // Email → code → MyKad photo → recognised data → address → SMS code → wallet
-  // creation → PIN → Face ID → home. Four scenarios pick the branches; the demo
-  // plays the next step whenever nobody has touched the phone for a while, so a
-  // visitor can take over at any screen and hand it back by letting go.
+  // creation → PIN → Face ID → home. Built like an iOS app rather than a slideshow:
+  // the navigation bar and the keyboard live above the screens and stay put while
+  // the content moves; pushes slide in with the old screen parallaxing and dimming
+  // underneath; the left edge swipes back; the camera is a full-screen cover; the
+  // state and city pickers are page sheets that shrink the app behind them.
   const AV = {
     email: 'noreply@gmail.com',
     name: 'MUHAMMAD ZIKRY BIN',
@@ -297,9 +299,25 @@
     states: ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Selangor'],
     cities: ['Klang', 'Petaling Jaya', 'Shah Alam', 'Subang Jaya', 'Kajang', 'Selayang'],
   };
-  const AV_STAGES = { activate: 0, email: 1, eotp: 2, mykad: 3, camera: 3, name: 4, idnum: 4, address: 5,
-    moment: 6, wotp: 6, creating: 6, moreinfo: 6, review: 6, pin: 7, pin2: 7, faceid: 7, home: 8 };
-  const AV_STEP = { email: 1, eotp: 1, mykad: 2, name: 3, idnum: 3, address: 4 };
+  // what the navigation bar shows over each screen (null: no bar)
+  const AV_NAV = {
+    activate: { help: 1 },
+    email: { left: 'back', step: 1, globe: 1, help: 1 },
+    eotp: { left: 'back', step: 1, globe: 1, help: 1 },
+    mykad: { left: 'back', step: 2, globe: 1, help: 1 },
+    name: { left: 'back', step: 3, globe: 1, help: 1 },
+    idnum: { left: 'back', step: 3, globe: 1, help: 1 },
+    address: { left: 'back', step: 4, globe: 1, help: 1 },
+    wotp: { left: 'back', help: 1 },
+    pin: {},
+    pin2: { left: 'back' },
+    faceid: { left: 'close' },
+    camera: null, moment: null, creating: null, home: null,
+  };
+  // screens that raise the keyboard, and the code the QuickType bar offers on them
+  const AV_KB = { eotp: '1234', wotp: '123456', pin: '', pin2: '' };
+  // screens a back gesture never lands on
+  const AV_SKIP = new Set(['camera', 'moment', 'creating']);
 
   const avIco = {
     back: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg>',
@@ -334,13 +352,6 @@
     return h + '<button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button>'
       + '<button class="pk pk--ghost" data-k="del" aria-label="Стереть">' + avIco.del + '</button></div>';
   }
-  const avGlass = (k, ico, x) => '<button class="pv-glass" data-k="' + k + '" style="left:' + x + 'px">' + ico + '</button>';
-  function avHead(step, left) {
-    let bar = '';
-    if (step) { bar = '<div class="pv-steps">'; for (let i = 1; i <= 4; i++) bar += '<i' + (i <= step ? ' class="on"' : '') + '></i>'; bar += '</div>'; }
-    return avGlass('back', left === 'close' ? avIco.close : avIco.back, 16) + bar
-      + (step ? avGlass('noop', avIco.globe, 278) : '') + (left === 'close' ? '' : avGlass('noop', avIco.help, 330));
-  }
   const avField = (cls, ico, label, val, ph) => '<div class="pv-field ' + cls + '"><span class="pv-fico">' + ico + '</span>'
     + '<span class="pv-flabel">' + label + '</span><span class="pv-line"><span class="pv-fval">' + (val || '') + '</span><i class="pv-caret"></i>'
     + '<span class="pv-fph">' + (ph || '') + '</span></span></div>';
@@ -348,76 +359,76 @@
   const avMyKad = () => '<div class="pv-kad"><b>MALAYSIA</b><span class="pv-kad-chip"></span><span class="pv-kad-num">990114-56-5401</span>'
     + '<span class="pv-kad-l"></span><span class="pv-kad-l s"></span><span class="pv-kad-l"></span><span class="pv-kad-face"></span></div>';
 
+  // the app's chrome: navigation bar, keyboard with its QuickType bar, the page sheet
+  function avChrome() {
+    let steps = '<div class="pv-steps">';
+    for (let i = 1; i <= 4; i++) steps += '<i></i>';
+    steps += '</div>';
+    return {
+      nav: '<div class="pv-nav"><button class="pv-glass pv-nb" data-k="navl" style="left:16px" aria-label="Назад">'
+        + '<span class="i-back">' + avIco.back + '</span><span class="i-close">' + avIco.close + '</span></button>'
+        + steps + '<span class="pv-glass pv-ng" style="left:278px">' + avIco.globe + '</span>'
+        + '<span class="pv-glass pv-nh" style="left:330px">' + avIco.help + '</span></div>',
+      kb: '<div class="pv-kb"><button class="pv-chip" data-k="fill"><small></small><span></span></button>' + avKeypad() + '</div>',
+      sheet: '<div class="pv-dim" data-k="sheetx"></div><div class="pv-sheet"><div class="pv-sheet-head"><i class="pv-grab"></i>'
+        + '<button class="pv-glass" data-k="sheetx" style="left:16px" aria-label="Закрыть">' + avIco.close + '</button><b></b></div>'
+        + '<div class="pv-search">' + avIco.search + '<span></span></div><div class="pv-list"></div>'
+        + '<button class="pv-cta off" data-k="pick">Select</button></div>',
+    };
+  }
+
   function avScreens() {
-    const s = (id, inner, extra) => '<section class="pv-s ' + (extra || '') + '" data-s="' + id + '">' + inner + '</section>';
+    const s = (id, inner, extra) => '<section class="pv-s ' + (extra || '') + '" data-s="' + id + '">' + inner + '<i class="pv-shade"></i></section>';
     return [
-      s('activate', avHead(0, 'back')
-        + '<img class="pv-art" src="cases/wallet/activation/wallet.webp" alt="">'
+      s('activate', '<img class="pv-art" src="cases/wallet/activation/wallet.webp" alt="">'
         + '<div class="pv-h1 pv-mid" style="top:432px">Activate e-wallet</div><div class="pv-sub pv-mid" style="top:468px">And get maximum benefit</div>'
         + '<button class="pv-cta" data-k="next" style="top:668px">Activate e-wallet</button>'
         + '<div class="pv-legal">By continuing, you agree to the <em>Terms of Use</em> and <em>Privacy Policy</em></div>'),
-      s('email', avHead(1)
-        + '<div class="pv-h1">Your email</div><div class="pv-sub">We’ll send a verification code to it</div>'
+      s('email', '<div class="pv-h1">Your email</div><div class="pv-sub">We’ll send a verification code to it</div>'
         + '<button class="pv-fbtn" data-k="field">' + avField('pv-email', avIco.mail, 'Email', '', 'Enter your email') + '</button>'
         + '<button class="pv-cta off" data-k="next">Get code</button>'),
-      s('eotp', avHead(1)
-        + '<div class="pv-h1">Verification code</div><div class="pv-sub">We’ve sent a verification code to your email. Check “Spam” folder if needed</div>'
-        + '<div class="pv-accent" style="top:255px">test@email.com</div>' + avBoxes(4) + '<div class="pv-err">Invalid code</div>'
-        + '<div class="pv-resend">Resend code in <span>59</span>s</div><button class="pv-chip" data-k="fill">1234</button>' + avKeypad()),
-      s('mykad', avHead(2)
-        + '<div class="pv-h1 pv-kad-title">Provide a photo of the front of your MyKad</div>'
+      s('eotp', '<div class="pv-h1">Verification code</div><div class="pv-sub">We’ve sent a verification code to your email. Check “Spam” folder if needed</div>'
+        + '<div class="pv-accent" style="top:255px">noreply@gmail.com</div>' + avBoxes(4) + '<div class="pv-err">Invalid code</div>'
+        + '<div class="pv-resend">Resend code in <span>59</span>s</div>'),
+      s('mykad', '<div class="pv-h1 pv-kad-title">Provide a photo of the front of your MyKad</div>'
         + '<div class="pv-kad-wrap">' + avMyKad() + '</div>'
         + '<button class="pv-btn2" data-k="photo">' + avIco.camera + '<span>Take a photo</span></button>'
         + '<div class="pv-req"><div class="pv-req-h">' + avIco.info + '<b>Please follow these requirements</b></div>'
         + '<p>•&nbsp; Photo is clear and in focus<br>•&nbsp; Entire document and text are visible<br>•&nbsp; Picture is taken from the original document</p></div>'
         + '<button class="pv-cta off" data-k="next">Next</button>'),
-      s('camera', avGlass('back', avIco.close, 16)
+      s('camera', '<button class="pv-glass" data-k="camx" style="left:16px" aria-label="Закрыть">' + avIco.close + '</button>'
         + '<div class="pv-cam-hint">Place the front of your MyKad inside the frame</div>'
         + '<div class="pv-cam-frame">' + avMyKad() + '</div>'
         + '<button class="pv-shutter" data-k="shutter" aria-label="Сфотографировать"></button>'
         + '<span class="pv-glass pv-flip">' + avIco.flip + '</span><i class="pv-flash"></i>', 'pv-s--cam'),
-      s('name', avHead(3)
-        + '<div class="pv-h1">Your full name</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
-        + avField('pv-name', avIco.user, 'Full name', '', '') + '<div class="pv-warn"></div>'
+      s('name', '<div class="pv-h1">Your full name</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
+        + avField('pv-name has', avIco.user, 'Full name', AV.name, '')
         + '<button class="pv-cta" data-k="next">Next</button>'),
-      s('idnum', avHead(3)
-        + '<div class="pv-h1">Your MyKad number</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
-        + avField('pv-idnum', avIco.card, 'MyKad number', '', 'YYMMDD-PB-###G')
-        + '<div class="pv-warn">Sorry, we couldn’t recognize your data, please enter it manually</div>'
-        + '<button class="pv-cta" data-k="next">Next</button>' + avKeypad()),
-      s('address', avHead(4)
-        + '<div class="pv-h1">Your home address</div><div class="pv-sub">Please tell us where you live.</div>'
+      s('idnum', '<div class="pv-h1">Your MyKad number</div><div class="pv-sub">It should be exactly as shown on your MyKad</div>'
+        + avField('pv-idnum has', avIco.card, 'MyKad number', '990114-56-5401', '')
+        + '<button class="pv-cta" data-k="next">Next</button>'),
+      s('address', '<div class="pv-h1">Your home address</div><div class="pv-sub">Please tell us where you live.</div>'
         + '<div class="pv-addr">'
         + '<button class="pv-fbtn" data-k="state">' + avField('pv-state', avIco.pin, 'State', '', 'Select state') + '</button>'
         + '<button class="pv-fbtn" data-k="city">' + avField('pv-city', avIco.pin, 'City', '', 'Select city') + '</button>'
-        + avField('pv-street', avIco.home, 'Street, house number', 'No. 5, Jalan SS 2/24', '')
-        + avField('pv-post', avIco.mail, 'Postcode', '47300', '') + '</div>'
-        + '<button class="pv-cta off" data-k="next">Next</button>'
-        + '<div class="pv-dim"></div><div class="pv-sheet"><div class="pv-sheet-head">' + avGlass('sheetx', avIco.close, 16) + '<b></b></div>'
-        + '<div class="pv-search">' + avIco.search + '<span></span></div><div class="pv-list"></div>'
-        + '<button class="pv-cta off" data-k="pick">Select</button></div>'),
+        + avField('pv-street has', avIco.home, 'Street, house number', 'No. 5, Jalan SS 2/24', '')
+        + avField('pv-post has', avIco.mail, 'Postcode', '47300', '') + '</div>'
+        + '<button class="pv-cta off" data-k="next">Next</button>'),
       s('moment', '<div class="pv-spin"></div><div class="pv-h1 pv-mid" style="top:452px">Just a moment!</div>'
         + '<div class="pv-sub pv-mid" style="top:488px">Your request is being processed. This may take some time.</div>'),
-      s('wotp', avHead(0)
-        + '<div class="pv-h1">Enter 6-digit code</div><div class="pv-sub">We’ve sent you a verification code via SMS</div>'
-        + '<div class="pv-accent" style="top:231px">+60 11 1000 0086</div>' + avBoxes(6, 'pv-boxes--6')
-        + '<div class="pv-resend">Resend code in <span>30</span>s</div><button class="pv-chip pv-chip--6" data-k="fill">123456</button>' + avKeypad()),
+      s('wotp', '<div class="pv-h1">Enter 6-digit code</div><div class="pv-sub">We’ve sent you a verification code via SMS</div>'
+        + '<div class="pv-accent" style="top:231px">+60 11 1000 0086</div>' + avBoxes(6, 'pv-boxes--6') + '<div class="pv-err">Invalid code</div>'
+        + '<div class="pv-resend">Resend code in <span>30</span>s</div>'),
       s('creating', '<img class="pv-art" src="cases/wallet/activation/hourglass.webp" alt="">'
         + '<div class="pv-h1 pv-mid" style="top:432px">We’re getting your wallet ready</div><div class="pv-sub pv-mid" style="top:468px">Please don’t close the app</div>'
         + '<div class="pv-btn2 pv-bottom">' + avIco.chat + '<span>Support</span></div>'),
-      s('moreinfo', '<img class="pv-art" src="cases/wallet/activation/moreinfo.webp" alt="">'
-        + '<div class="pv-h1 pv-mid" style="top:432px">We need more information</div><div class="pv-sub pv-mid" style="top:468px">Tell us about your job, income, and how you’ll use the wallet.</div>'
-        + '<button class="pv-cta" data-k="next" style="top:672px">Go to the form</button><div class="pv-btn2 pv-bottom pv-bottom--low">' + avIco.chat + '<span>Support</span></div>'),
-      s('review', '<img class="pv-art" src="cases/wallet/activation/review.webp" alt="">'
-        + '<div class="pv-h1 pv-mid" style="top:432px">Review in progress</div><div class="pv-sub pv-mid" style="top:468px">We’re verifying your information. This usually takes a few minutes to a few days in rare cases. We’ll notify you once it’s ready.</div>'
-        + '<div class="pv-btn2 pv-bottom">' + avIco.chat + '<span>Support</span></div>'),
-      s('pin', avHead(0, 'close') + '<div class="pv-h1">Create user PIN</div>'
-        + '<div class="pv-sub">Set up your 6-digit user PIN for wallet authentication purposes.</div>' + avBoxes(6, 'pv-boxes--pin') + avKeypad()),
-      s('pin2', avHead(0, 'close') + '<div class="pv-h1">Confirm user PIN</div>'
-        + '<div class="pv-sub">Re-enter your 6-digit user PIN to confirm.</div>' + avBoxes(6, 'pv-boxes--pin') + avKeypad()),
-      s('faceid', avGlass('next', avIco.close, 16) + '<div class="pv-face">' + avIco.face + '</div>'
+      s('pin', '<div class="pv-h1">Create user PIN</div>'
+        + '<div class="pv-sub">Set up your 6-digit user PIN for wallet authentication purposes.</div>' + avBoxes(6, 'pv-boxes--pin')),
+      s('pin2', '<div class="pv-h1">Confirm user PIN</div>'
+        + '<div class="pv-sub">Re-enter your 6-digit user PIN to confirm.</div>' + avBoxes(6, 'pv-boxes--pin') + '<div class="pv-err">PINs don’t match</div>'),
+      s('faceid', '<div class="pv-face">' + avIco.face + '</div>'
         + '<div class="pv-h1 pv-mid" style="top:366px">Enable Face ID</div><div class="pv-sub pv-mid" style="top:402px">Log in and confirm payments faster with Face ID instead of your PIN.</div>'
-        + '<button class="pv-cta" data-k="faceid" style="top:668px">Enable Face ID</button><button class="pv-link" data-k="next">Not now</button>'),
+        + '<button class="pv-cta" data-k="faceid" style="top:668px">Enable Face ID</button><button class="pv-link" data-k="skip">Not now</button>'),
       s('home', '<div class="pv-hero"></div>'
         + '<div class="pv-ava"><i>M</i><span>Milana S.</span>' + avIco.chev + '</div>'
         + '<span class="pv-glass" style="left:278px;top:59px">' + avIco.wallet + '</span><span class="pv-glass" style="left:330px;top:59px">' + avIco.gear + '</span>'
@@ -432,55 +443,128 @@
 
   function initActivate(ph) {
     const figure = ph.closest('.pv-demo') || ph.parentElement;
+    const slot = ph.closest('.ph-slot');
+    const ctrl = figure.querySelector('.pv-ctrl');
+    const app = ph.querySelector('.pv-app');
     const stack = ph.querySelector('.pv-stack');
+    const chrome = avChrome();
     stack.innerHTML = avScreens();
+    stack.insertAdjacentHTML('afterend', chrome.nav + chrome.kb);
+    app.insertAdjacentHTML('afterend', chrome.sheet);
+    const nav = ph.querySelector('.pv-nav');
+    const kb = ph.querySelector('.pv-kb');
+    const sheet = ph.querySelector('.pv-sheet');
     const scr = (id) => stack.querySelector('[data-s="' + id + '"]');
     const q = (id, sel) => scr(id).querySelector(sel);
-    const ctrl = figure.querySelector('.pv-ctrl');
 
-    let S; // flow state
+    const W = 390; // the phone's own width: every transform is in phone points
+    const PARALLAX = -0.3 * W;
+    const DIM = 0.1;
+    const EASE = 'cubic-bezier(.2,.85,.25,1)';
+    let S;
     let cur = null;
     let hist = [];
     let timers = [];
-    let scenario = 'ok';
-    let enteredAt = 0;
     const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
 
-    function show(id, dir) {
+    // ---- transitions: Web Animations, one set at a time; a new one first lands the old ----
+    let pending = null;
+    function settle() { if (pending) { const f = pending; pending = null; f(); } }
+    function play(list, done) {
+      const anims = list.filter((x) => x[0]).map(([el, frames, o]) =>
+        el.animate(frames, Object.assign({ duration: 480, easing: EASE, fill: 'forwards' }, o, reduceMotion ? { duration: 1 } : {})));
+      const fin = () => { anims.forEach((a) => a.cancel()); if (done) done(); };
+      pending = fin;
+      Promise.all(anims.map((a) => a.finished)).then(() => { if (pending === fin) { pending = null; fin(); } }, () => {});
+    }
+    const shadeOf = (el) => el && el.querySelector(':scope > .pv-shade');
+    const clearInline = (...els) => els.forEach((el) => { if (el) { el.style.transform = ''; el.style.opacity = ''; } });
+
+    function modeFor(from, to, dir) {
+      if (to === 'camera') return 'cover';
+      if (from === 'camera') return 'uncover';
+      if (to === 'home' || AV_SKIP.has(to) || AV_SKIP.has(from)) return 'fade';
+      return dir < 0 ? 'pop' : 'push';
+    }
+
+    function show(id, how, opts) {
+      settle();
+      opts = opts || {};
       const prev = cur ? scr(cur) : null;
       const next = scr(id);
       if (prev === next) return;
-      stack.querySelectorAll('.pv-s').forEach((el) => { if (el !== prev && el !== next) el.className = el.className.replace(/ ?pv-(on|left|right)/g, ''); });
-      next.classList.remove('pv-left', 'pv-right', 'pv-on');
-      next.classList.add(dir < 0 ? 'pv-left' : 'pv-right', 'pv-snap');
-      void next.offsetWidth;
-      next.classList.remove('pv-snap', 'pv-left', 'pv-right');
-      next.classList.add('pv-on');
-      if (prev) { prev.classList.remove('pv-on'); prev.classList.add(dir < 0 ? 'pv-right' : 'pv-left'); }
       cur = id;
-      enteredAt = Date.now();
+      next.classList.remove('pv-out');
+      next.classList.add('pv-on');
+      applyChrome(id, how);
       enter(id);
-      if (ctrl) {
-        const stage = AV_STAGES[id];
-        ctrl.querySelectorAll('.pv-flow li').forEach((li, i) => {
-          li.classList.toggle('done', i < stage);
-          li.classList.toggle('now', i === stage);
-        });
+      const end = () => {
+        if (prev) prev.classList.remove('pv-on', 'pv-out', 'pv-top');
+        next.classList.remove('pv-top');
+        ph.classList.remove('pv-cov');
+        clearInline(prev, next, shadeOf(prev), shadeOf(next));
+      };
+      if (!prev || how === 'none') { end(); return; }
+      prev.classList.remove('pv-on');
+      prev.classList.add('pv-out');
+      if (how === 'push') {
+        next.classList.add('pv-top');
+        play([[next, [{ transform: 'translateX(' + W + 'px)' }, { transform: 'none' }]],
+          [prev, [{ transform: 'none' }, { transform: 'translateX(' + PARALLAX + 'px)' }]],
+          [shadeOf(prev), [{ opacity: 0 }, { opacity: DIM }]]], end);
+      } else if (how === 'pop') {
+        // from a finger's position when the back swipe let go
+        const x = opts.x || 0, dur = opts.dur || 480;
+        prev.classList.add('pv-top');
+        clearInline(prev, next, shadeOf(next));
+        play([[prev, [{ transform: 'translateX(' + x + 'px)' }, { transform: 'translateX(' + W + 'px)' }], { duration: dur }],
+          [next, [{ transform: 'translateX(' + (PARALLAX + x * 0.3) + 'px)' }, { transform: 'none' }], { duration: dur }],
+          [shadeOf(next), [{ opacity: DIM * (1 - x / W) }, { opacity: 0 }], { duration: dur }]], end);
+      } else if (how === 'cover') {
+        next.classList.add('pv-top'); ph.classList.add('pv-cov');
+        play([[next, [{ transform: 'translateY(844px)' }, { transform: 'none' }], { duration: 520 }]], end);
+      } else if (how === 'uncover') {
+        prev.classList.add('pv-top'); ph.classList.add('pv-cov');
+        play([[prev, [{ transform: 'none' }, { transform: 'translateY(844px)' }], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' }]], end);
+      } else { // fade: the flow replaces its root (a waiting screen, the home screen)
+        next.classList.add('pv-top');
+        play([[next, [{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.25,.8,.25,1)' }]], end);
       }
     }
-    function go(id) { if (cur) hist.push(cur); show(id, 1); }
-    function back() {
-      if (!hist.length) return;
-      let id = hist.pop();
-      while (id === 'camera' || id === 'moment' || id === 'creating') id = hist.pop() || 'activate';
-      show(id, -1);
+    function go(id) { const from = cur; if (cur) hist.push(cur); show(id, modeFor(from, id, 1)); }
+    function backTarget() { for (let i = hist.length - 1; i >= 0; i--) if (!AV_SKIP.has(hist[i])) return hist[i]; return null; }
+    function canBack() { const n = AV_NAV[cur]; return !!(n && n.left === 'back' && backTarget()); }
+    function back(opts) {
+      if (cur === 'camera') { hist.pop(); show('mykad', 'uncover'); return; }
+      const to = backTarget();
+      if (!to) return;
+      while (hist.length && hist[hist.length - 1] !== to) hist.pop();
+      hist.pop();
+      show(to, 'pop', opts);
     }
 
-    // ---- per-screen rendering ----
-    function setField(f, val) {
-      f.querySelector('.pv-fval').textContent = val;
-      f.classList.toggle('has', !!val);
+    // ---- the bar and the keyboard stay over the screens; only what changes animates ----
+    function applyChrome(id) {
+      const n = AV_NAV[id];
+      nav.classList.toggle('hide', !n);
+      if (n) {
+        const nb = nav.querySelector('.pv-nb');
+        nb.classList.toggle('hide', !n.left);
+        if (n.left) nb.classList.toggle('is-close', n.left === 'close');
+        nav.querySelector('.pv-steps').classList.toggle('hide', !n.step);
+        if (n.step) nav.querySelectorAll('.pv-steps i').forEach((b, i) => b.classList.toggle('on', i < n.step));
+        nav.querySelector('.pv-ng').classList.toggle('hide', !n.globe);
+        nav.querySelector('.pv-nh').classList.toggle('hide', !n.help);
+      }
+      const k = AV_KB[id];
+      kb.classList.toggle('up', k !== undefined);
+      const chip = kb.querySelector('.pv-chip');
+      if (k) { chip.querySelector('small').textContent = id === 'eotp' ? 'From Mail' : 'From Messages'; chip.querySelector('span').textContent = k; }
+      chip.classList.toggle('hide', !k);
     }
+
+    // ---- per-screen state ----
+    function setField(f, val) { f.querySelector('.pv-fval').textContent = val; f.classList.toggle('has', !!val); }
     function boxes(id, n, err) {
       q(id, '.pv-boxes').querySelectorAll('i').forEach((b, i) => {
         b.classList.toggle('filled', i < n);
@@ -488,240 +572,237 @@
       });
       q(id, '.pv-boxes').classList.toggle('err', !!err);
     }
-    const fmtId = (d) => d.length <= 6 ? d : d.length <= 8 ? d.slice(0, 6) + '-' + d.slice(6) : d.slice(0, 6) + '-' + d.slice(6, 8) + '-' + d.slice(8);
-    function cta(id, on, sel) { q(id, sel || '.pv-cta').classList.toggle('off', !on); }
+    function cta(id, on) { q(id, ':scope > .pv-cta').classList.toggle('off', !on); }
 
     function enter(id) {
       const e = scr(id);
-      if (id === 'email') { setField(q('email', '.pv-field'), S.email); q('email', '.pv-field').classList.toggle('focus', !!S.email); cta('email', !!S.email); }
-      if (id === 'eotp') { S.code = ''; S.err = false; boxes('eotp', 0); e.classList.remove('has-err'); }
+      S.busy = false;
+      if (id === 'email') { setField(q('email', '.pv-field'), S.email); cta('email', !!S.email); }
+      if (id === 'eotp' || id === 'wotp' || id === 'pin' || id === 'pin2') { S.code = ''; boxes(id, 0); e.classList.remove('has-err'); }
       if (id === 'mykad') {
         e.classList.toggle('taken', S.photo);
         q('mykad', '.pv-kad-title').textContent = S.photo ? 'Ensure your document is clear, with no blur or glare' : 'Provide a photo of the front of your MyKad';
         q('mykad', '.pv-btn2 span').textContent = S.photo ? 'Retake a photo' : 'Take a photo';
         cta('mykad', S.photo);
       }
-      if (id === 'name') {
-        const miss = scenario === 'manual';
-        setField(q('name', '.pv-field'), S.name);
-        q('name', '.pv-warn').textContent = '';
-        cta('name', !!S.name);
-        if (miss && !S.name) { // nothing recognised: the name is typed in
-          S.name = ''; let i = 0;
-          const tick = () => { if (cur !== 'name') return; S.name = AV.name.slice(0, ++i); setField(q('name', '.pv-field'), S.name); if (i < AV.name.length) later(tick, 45); else cta('name', true); };
-          q('name', '.pv-field').classList.add('focus'); later(tick, 500);
-        }
-      }
-      if (id === 'idnum') {
-        e.classList.toggle('manual', scenario === 'manual');
-        setField(q('idnum', '.pv-field'), fmtId(S.id));
-        q('idnum', '.pv-field').classList.toggle('focus', scenario === 'manual');
-        cta('idnum', S.id.length === 12);
-      }
       if (id === 'address') renderAddr();
-      if (id === 'moment') later(() => cur === 'moment' && go('wotp'), 1700);
-      if (id === 'wotp') { S.code = ''; boxes('wotp', 0); }
-      if (id === 'creating') later(() => { if (cur !== 'creating') return; go(scenario === 'info' && !S.reviewed ? 'moreinfo' : 'pin'); }, 2300);
-      if (id === 'review') later(() => { if (cur !== 'review') return; S.reviewed = true; toast('Verification passed'); later(() => cur === 'review' && go('pin'), 1200); }, 2600);
-      if (id === 'pin' || id === 'pin2') { S.code = ''; boxes(id, 0); }
-      if (id === 'home') later(() => cur === 'home' && scr('home').classList.add('toasted'), 500);
-    }
-    function toast(text) {
-      const t = scr(cur).querySelector('.pv-toast') || (() => { const d = document.createElement('div'); d.className = 'pv-toast'; scr(cur).appendChild(d); return d; })();
-      t.innerHTML = avIco.check + text;
-      scr(cur).classList.add('toasted');
+      if (id === 'moment') later(() => cur === 'moment' && go('wotp'), 1600);
+      if (id === 'creating') later(() => cur === 'creating' && go('pin'), 2200);
+      if (id === 'home') { e.classList.remove('toasted'); later(() => cur === 'home' && e.classList.add('toasted'), 450); }
     }
 
-    // address + bottom sheet
+    // address + page sheet
     function renderAddr() {
       const a = scr('address');
       setField(q('address', '.pv-state'), S.state);
       setField(q('address', '.pv-city'), S.city);
       a.classList.toggle('st1', !!S.state);
       a.classList.toggle('st2', !!S.city);
-      cta('address', !!S.city, ':scope > .pv-cta');
+      cta('address', !!S.city);
     }
     function openSheet(kind) {
-      const a = scr('address');
       S.sheet = kind; S.pick = '';
-      a.querySelector('.pv-sheet-head b').textContent = kind === 'state' ? 'State' : 'City';
-      a.querySelector('.pv-search span').textContent = kind === 'state' ? 'Search state' : 'Search city';
-      a.querySelector('.pv-list').innerHTML = (kind === 'state' ? AV.states : AV.cities)
+      sheet.querySelector('.pv-sheet-head b').textContent = kind === 'state' ? 'State' : 'City';
+      sheet.querySelector('.pv-search span').textContent = kind === 'state' ? 'Search state' : 'Search city';
+      sheet.querySelector('.pv-list').innerHTML = (kind === 'state' ? AV.states : AV.cities)
         .map((v) => '<button data-k="opt:' + v + '">' + v + '<i>' + avIco.check + '</i></button>').join('');
-      a.querySelector('.pv-sheet .pv-cta').classList.add('off');
-      a.classList.add('sheet');
+      sheet.querySelector('.pv-cta').classList.add('off');
+      ph.classList.add('sheeted');
     }
-    function closeSheet() { scr('address').classList.remove('sheet'); S.sheet = null; }
+    function closeSheet() { ph.classList.remove('sheeted'); S.sheet = null; }
 
     // ---- input ----
     function digit(k) {
       const id = cur;
-      if (id === 'eotp' || id === 'wotp' || id === 'pin' || id === 'pin2') {
-        const n = id === 'eotp' ? 4 : 6;
-        if (S.busy) return;
-        if (k === 'fill') { autofill(id === 'eotp' ? '1234' : '123456'); return; }
-        if (k === 'del') { S.code = S.code.slice(0, -1); boxes(id, S.code.length); return; }
-        if (!/^\d$/.test(k) || S.code.length >= n) return;
-        if (S.err) { S.err = false; scr(id).classList.remove('has-err'); }
-        S.code += k; boxes(id, S.code.length);
-        if (S.code.length < n) return;
-        S.busy = true;
-        if (id === 'eotp' && S.code !== '1234') {
-          later(() => { S.err = true; boxes('eotp', 4, true); scr('eotp').classList.add('has-err'); }, 250);
-          later(() => { S.busy = false; S.code = ''; boxes('eotp', 0, true); }, 1300);
-          return;
-        }
-        if (id === 'pin2' && S.code !== S.pin) {
-          later(() => { boxes('pin2', 6, true); }, 200);
-          later(() => { S.busy = false; S.code = ''; boxes('pin2', 0); }, 1100);
-          return;
-        }
-        if (id === 'pin') S.pin = S.code;
-        later(() => q(id, '.pv-boxes').classList.add('ok'), 150);
-        later(() => {
-          S.busy = false; q(id, '.pv-boxes').classList.remove('ok');
-          go(id === 'eotp' ? 'mykad' : id === 'wotp' ? 'creating' : id === 'pin' ? 'pin2' : 'faceid');
-        }, 800);
+      if (AV_KB[id] === undefined || S.busy) return;
+      const n = id === 'eotp' ? 4 : 6;
+      if (k === 'fill') { autofill(AV_KB[id]); return; }
+      if (k === 'del') { S.code = S.code.slice(0, -1); boxes(id, S.code.length); return; }
+      if (!/^\d$/.test(k) || S.code.length >= n) return;
+      if (scr(id).classList.contains('has-err')) scr(id).classList.remove('has-err');
+      S.code += k; boxes(id, S.code.length);
+      if (S.code.length < n) return;
+      S.busy = true;
+      const wrong = (id === 'eotp' || id === 'wotp') ? S.code !== AV_KB[id] : id === 'pin2' && S.code !== S.pin;
+      if (wrong) {
+        later(() => { if (cur !== id) return; boxes(id, n, true); scr(id).classList.add('has-err'); }, 220);
+        later(() => { if (cur !== id) return; S.busy = false; S.code = ''; boxes(id, 0, true); }, 1100);
         return;
       }
-      if (id === 'idnum' && scenario === 'manual') {
-        if (k === 'del') S.id = S.id.slice(0, -1);
-        else if (/^\d$/.test(k) && S.id.length < 12) S.id += k;
-        else return;
-        setField(q('idnum', '.pv-field'), fmtId(S.id));
-        cta('idnum', S.id.length === 12);
-      }
+      if (id === 'pin') S.pin = S.code;
+      later(() => cur === id && q(id, '.pv-boxes').classList.add('ok'), 150);
+      later(() => {
+        if (cur !== id) return;
+        q(id, '.pv-boxes').classList.remove('ok');
+        go(id === 'eotp' ? 'mykad' : id === 'wotp' ? 'creating' : id === 'pin' ? 'pin2' : 'faceid');
+      }, 650);
     }
     async function autofill(code) {
-      for (const d of code) {
-        if (!S || S.busy) return;
-        press(scr(cur).querySelector('.pk[data-k="' + d + '"]'));
-        digit(d);
-        await sleep(150);
-      }
+      // QuickType: the whole code lands at once, as iOS pastes it
+      for (const d of code) { if (!S || S.busy) return; digit(d); await sleep(40); }
     }
     function typeEmail() {
-      if (S.email) return;
       const f = q('email', '.pv-field');
+      if (S.email || S.typing) return;
+      S.typing = true;
       f.classList.add('focus');
       let i = 0;
       const tick = () => {
-        if (cur !== 'email') return;
+        if (cur !== 'email') { S.typing = false; return; }
         S.email = AV.email.slice(0, ++i); setField(f, S.email);
-        if (i < AV.email.length) later(tick, 55); else cta('email', true);
+        if (i < AV.email.length) later(tick, 45); else { S.typing = false; f.classList.remove('focus'); cta('email', true); }
       };
       tick();
     }
 
     function key(k) {
-      if (!S) return;
-      if (k === 'noop') return;
-      if (k === 'back') { if (cur === 'camera') { back(); return; } if (S.sheet) { closeSheet(); return; } back(); return; }
+      if (!S || !k) return;
+      if (k === 'navl') { const n = AV_NAV[cur]; if (n && n.left === 'close') go('home'); else back(); return; }
+      if (k === 'camx') { back(); return; }
       if (k === 'sheetx') { closeSheet(); return; }
-      if (cur === 'address' && k.startsWith('opt:')) {
+      if (k.startsWith('opt:')) {
         S.pick = k.slice(4);
-        scr('address').querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('sel', b.dataset.k === k));
-        scr('address').querySelector('.pv-sheet .pv-cta').classList.remove('off');
+        sheet.querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('sel', b.dataset.k === k));
+        sheet.querySelector('.pv-cta').classList.remove('off');
         return;
       }
-      if (k === 'pick') { if (!S.pick) return; if (S.sheet === 'state') { S.state = S.pick; S.city = ''; } else S.city = S.pick; closeSheet(); renderAddr(); return; }
+      if (k === 'pick') { if (!S.pick) return; if (S.sheet === 'state') { if (S.state !== S.pick) S.city = ''; S.state = S.pick; } else S.city = S.pick; closeSheet(); renderAddr(); return; }
       if (k === 'state') { openSheet('state'); return; }
       if (k === 'city') { if (S.state) openSheet('city'); return; }
       if (k === 'field') { typeEmail(); return; }
       if (k === 'photo') { go('camera'); return; }
       if (k === 'shutter') {
+        if (S.busy) return;
+        S.busy = true;
         scr('camera').classList.add('snap');
-        later(() => { scr('camera').classList.remove('snap'); S.photo = true; back(); }, 450);
+        later(() => { scr('camera').classList.remove('snap'); S.photo = true; S.busy = false; back(); }, 420);
         return;
       }
-      if (k === 'faceid') { scr('faceid').classList.add('scan'); later(() => { scr('faceid').classList.remove('scan'); go('home'); }, 1200); return; }
+      if (k === 'faceid') { if (S.busy) return; S.busy = true; scr('faceid').classList.add('scan'); later(() => { scr('faceid').classList.remove('scan'); S.busy = false; go('home'); }, 1150); return; }
+      if (k === 'skip') { go('home'); return; }
       if (k === 'next') {
-        const nextOf = { activate: 'email', email: 'eotp', mykad: 'name', name: 'idnum', idnum: 'address', address: 'moment',
-          moreinfo: 'review', faceid: 'home' };
-        if (cur === 'email' && !S.email) return;
+        const nextOf = { activate: 'email', email: 'eotp', mykad: 'name', name: 'idnum', idnum: 'address', address: 'moment' };
         if (nextOf[cur]) go(nextOf[cur]);
         return;
       }
       digit(k);
     }
 
-    function reset(sc) {
+    function reset() {
+      settle();
       timers.forEach(clearTimeout); timers = [];
-      if (sc) scenario = sc;
-      S = { email: '', code: '', err: false, busy: false, photo: false, name: scenario === 'manual' ? '' : AV.name,
-        id: scenario === 'manual' ? '' : AV.idnum, state: '', city: '', sheet: null, pick: '', pin: '', reviewed: false };
-      stack.querySelectorAll('.pv-s').forEach((el) => { el.classList.remove('pv-on', 'pv-left', 'pv-right', 'sheet', 'toasted', 'has-err', 'taken', 'st1', 'st2', 'snap', 'scan'); });
-      stack.querySelectorAll('.pv-field').forEach((f) => f.classList.remove('focus'));
-      hist = []; cur = null;
-      show('activate', 1);
-      if (ctrl) ctrl.querySelectorAll('[data-sc]').forEach((b) => b.classList.toggle('on', b.dataset.sc === scenario));
+      S = { email: '', code: '', busy: false, typing: false, photo: false, state: '', city: '', sheet: null, pick: '', pin: '' };
+      ph.classList.remove('sheeted', 'pv-cov');
+      stack.querySelectorAll('.pv-s').forEach((el) => { el.classList.remove('pv-on', 'pv-out', 'pv-top', 'toasted', 'has-err', 'taken', 'st1', 'st2', 'snap', 'scan'); });
+      stack.querySelectorAll('.pv-email').forEach((f) => f.classList.remove('focus'));
+      hist = [];
+      const was = cur;
+      if (was) scr(was).classList.add('pv-on');
+      cur = null;
+      if (was && was !== 'activate') { cur = was; show('activate', 'fade'); } else show('activate', 'none');
     }
 
-    // ---- the demo: one step at a time, only while nobody is touching the phone ----
-    async function tap(sel) {
-      const el = typeof sel === 'string' ? scr(cur).querySelector(sel) : sel;
-      if (!el || el.classList.contains('off')) return;
+    // ---- taps (a tap that ended a drag is not a tap) ----
+    const drag = { armed: false, on: false, moved: false };
+    const onTap = (e) => {
+      if (drag.moved) return;
+      const el = e.target.closest('[data-k]');
+      if (!el || !ph.contains(el)) return;
+      if (el.classList.contains('off') || el.classList.contains('hide') || el.disabled) return;
       press(el);
       key(el.dataset.k);
-    }
-    async function demoStep() {
-      switch (cur) {
-        case 'activate': return tap('.pv-cta'), 900;
-        case 'email': if (!S.email) { key('field'); return 1600; } return tap('.pv-cta'), 900;
-        case 'eotp':
-          if (scenario === 'code' && !S.triedWrong) { S.triedWrong = true; for (const d of '4815') { press(q('eotp', '.pk[data-k="' + d + '"]')); digit(d); await sleep(260); } return 2000; }
-          tap('.pv-chip'); return 1900;
-        case 'mykad': if (!S.photo) return tap('.pv-btn2'), 1100; return tap('.pv-cta'), 900;
-        case 'camera': return tap('.pv-shutter'), 1400;
-        case 'name': return S.name.length === AV.name.length ? (tap('.pv-cta'), 900) : 600;
-        case 'idnum':
-          if (scenario === 'manual' && S.id.length < 12) {
-            const d = AV.idnum[S.id.length]; press(q('idnum', '.pk[data-k="' + d + '"]')); digit(d); return 170;
-          }
-          return tap('.pv-cta'), 900;
-        case 'address': {
-          const a = scr('address');
-          if (S.sheet) {
-            const want = S.sheet === 'state' ? 'Selangor' : 'Petaling Jaya';
-            if (S.pick !== want) return tap(a.querySelector('.pv-list [data-k="opt:' + want + '"]')), 700;
-            return tap(a.querySelector('.pv-sheet .pv-cta')), 900;
-          }
-          if (!S.state) return tap(a.querySelector('[data-k="state"]')), 900;
-          if (!S.city) return tap(a.querySelector('[data-k="city"]')), 900;
-          return tap(a.querySelector(':scope > .pv-cta')), 900;
-        }
-        case 'wotp': tap('.pv-chip'); return 2000;
-        case 'moreinfo': return tap('.pv-cta'), 900;
-        case 'pin': case 'pin2':
-          if (S.busy) return 400;
-          { const d = '147258'[S.code.length]; press(q(cur, '.pk[data-k="' + d + '"]')); digit(d); return 230; }
-        case 'faceid': return tap('.pv-cta'), 1800;
-        case 'home': await sleep(4200); if (cur === 'home') reset(); return 600;
-        default: return 500; // screens that move on by themselves
-      }
-    }
-    const st = { visible: false, lastUser: 0, gen: 0 };
-    const idle = () => Date.now() - st.lastUser > 6000;
-    async function loop(gen) {
-      await sleep(900);
-      while (gen === st.gen && st.visible) {
-        if (!idle() || reduceMotion || S.busy) { await sleep(400); continue; }
-        // every new screen stays up long enough to be read before the demo acts on it
-        const dwell = 2000 - (Date.now() - enteredAt);
-        if (dwell > 0) { await sleep(dwell); continue; }
-        const wait = await demoStep();
-        // short beats for keypad presses, a readable pause after every real step
-        await sleep(wait < 400 ? wait : (wait || 600) + 700);
-      }
-    }
-    watch(ph, (active) => {
-      st.visible = active;
-      ph.classList.toggle('live', active);
-      if (active) loop(++st.gen); else st.gen++;
-    });
-    bindTaps(ph, key, st);
+    };
+    ph.addEventListener('click', onTap);
+    ph.addEventListener('proto-tap', onTap);
 
-    // resend countdowns tick while visible
+    // ---- the interactive back swipe from the left edge ----
+    const pt = (e) => { const r = ph.getBoundingClientRect(); return { k: r.width / W, x: (e.clientX - r.left) / (r.width / W) }; };
+    stack.addEventListener('pointerdown', (e) => {
+      drag.moved = false;
+      if (pending || S.sheet || S.busy || !canBack()) return;
+      const p = pt(e);
+      if (p.x > 40) return;
+      Object.assign(drag, { armed: true, on: false, sx: e.clientX, sy: e.clientY, k: p.k, id: e.pointerId, lx: 0, lt: e.timeStamp, v: 0 });
+    });
+    stack.addEventListener('pointermove', (e) => {
+      if (!drag.armed || e.pointerId !== drag.id) return;
+      const dx = (e.clientX - drag.sx) / drag.k, dy = (e.clientY - drag.sy) / drag.k;
+      if (!drag.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > dx) { drag.armed = false; return; }
+        if (dx < 8) return;
+        drag.on = true; drag.moved = true;
+        stack.setPointerCapture(e.pointerId);
+        drag.top = scr(cur); drag.under = scr(backTarget());
+        drag.top.classList.add('pv-top');
+        drag.under.classList.add('pv-out');
+      }
+      const x = Math.max(0, Math.min(W, dx));
+      const dt = Math.max(1, e.timeStamp - drag.lt);
+      drag.v = (x - drag.lx) / dt; drag.lx = x; drag.lt = e.timeStamp;
+      drag.top.style.transform = 'translateX(' + x + 'px)';
+      drag.under.style.transform = 'translateX(' + (PARALLAX + x * 0.3) + 'px)';
+      shadeOf(drag.under).style.opacity = DIM * (1 - x / W);
+      e.preventDefault();
+    });
+    const release = (e) => {
+      if (!drag.armed || e.pointerId !== drag.id) return;
+      drag.armed = false;
+      if (!drag.on) return;
+      drag.on = false;
+      const x = drag.lx;
+      if (x > W * 0.35 || drag.v > 0.35) {
+        back({ x, dur: Math.max(180, 420 * (1 - x / W)) });
+      } else { // not far enough: the screen springs back
+        const top = drag.top, under = drag.under, shade = shadeOf(under);
+        clearInline(top, under, shade);
+        play([[top, [{ transform: 'translateX(' + x + 'px)' }, { transform: 'none' }], { duration: 300 }],
+          [under, [{ transform: 'translateX(' + (PARALLAX + x * 0.3) + 'px)' }, { transform: 'translateX(' + PARALLAX + 'px)' }], { duration: 300 }],
+          [shade, [{ opacity: DIM * (1 - x / W) }, { opacity: DIM }], { duration: 300 }]],
+        () => { top.classList.remove('pv-top'); under.classList.remove('pv-out'); clearInline(top, under, shade); });
+      }
+      setTimeout(() => { drag.moved = false; }, 60);
+    };
+    stack.addEventListener('pointerup', release);
+    stack.addEventListener('pointercancel', release);
+
+    // ---- the page sheet follows a finger down and closes past a point ----
+    const sh = { on: false };
+    sheet.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.pv-list, .pv-cta, [data-k]')) return;
+      Object.assign(sh, { on: true, sy: e.clientY, k: pt(e).k, id: e.pointerId, y: 0, v: 0, lt: e.timeStamp });
+      sheet.setPointerCapture(e.pointerId);
+      sheet.style.transition = 'none';
+    });
+    sheet.addEventListener('pointermove', (e) => {
+      if (!sh.on || e.pointerId !== sh.id) return;
+      const y = Math.max(0, (e.clientY - sh.sy) / sh.k);
+      sh.v = (y - sh.y) / Math.max(1, e.timeStamp - sh.lt); sh.y = y; sh.lt = e.timeStamp;
+      sheet.style.transform = 'translateY(' + y + 'px)';
+    });
+    const sheetUp = (e) => {
+      if (!sh.on || e.pointerId !== sh.id) return;
+      sh.on = false;
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+      if (sh.y > 140 || sh.v > 0.5) closeSheet();
+    };
+    sheet.addEventListener('pointerup', sheetUp);
+    sheet.addEventListener('pointercancel', sheetUp);
+
+    // ---- one big phone: as large as the case column and the window allow ----
+    function fit() {
+      const w = figure.clientWidth;
+      if (!w) return;
+      const s = Math.max(0.5, Math.min(1, (window.innerHeight - 170) / 888, (w - 76) / 437));
+      slot.style.setProperty('--s', s.toFixed(3));
+    }
+    new ResizeObserver(fit).observe(figure);
+    window.addEventListener('resize', fit);
+    fit();
+
+    // the resend countdowns tick while the phone is on screen
+    const st = { visible: false };
+    watch(ph, (active) => { st.visible = active; ph.classList.toggle('live', active); });
     setInterval(() => {
       if (!st.visible || !S) return;
       ['eotp', 'wotp'].forEach((id) => {
@@ -731,20 +812,20 @@
       });
     }, 1000);
 
-    // controls beside the phone: scenario, theme, restart
+    // beside the phone: theme and restart
     if (ctrl) ctrl.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.sc) { st.lastUser = 0; reset(b.dataset.sc); }
-      if (b.dataset.theme) {
-        const dark = b.dataset.theme === 'dark';
+      if (b.dataset.themeToggle != null) {
+        const dark = !ph.classList.contains('ph--dark');
         ph.classList.toggle('ph--dark', dark); ph.classList.toggle('ph--light', !dark);
-        ctrl.querySelectorAll('[data-theme]').forEach((x) => x.classList.toggle('on', x === b));
+        b.classList.toggle('is-dark', dark);
+        b.setAttribute('aria-label', dark ? 'Светлая тема' : 'Тёмная тема');
       }
-      if (b.dataset.restart != null) { st.lastUser = 0; reset(); }
+      if (b.dataset.restart != null) reset();
     });
-    ph._av = { show: (id) => show(id, 1), key, reset, pause: () => { st.lastUser = Date.now() + 1e9; } };
-    reset('ok');
+    ph._av = { go, key, reset, cur: () => cur };
+    reset();
   }
 
   const INIT = { amount: initAmount, otp: initOtp, welcome: initWelcome, activate: initActivate };
