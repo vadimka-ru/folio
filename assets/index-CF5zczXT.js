@@ -986,7 +986,8 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
   <div class="ph-keypad"><button class="pk" data-k="1">1</button><button class="pk" data-k="2">2</button><button class="pk" data-k="3">3</button><button class="pk" data-k="4">4</button><button class="pk" data-k="5">5</button><button class="pk" data-k="6">6</button><button class="pk" data-k="7">7</button><button class="pk" data-k="8">8</button><button class="pk" data-k="9">9</button><button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button><button class="pk pk--ghost" data-k="del" aria-label="Стереть"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8 6-8Z"/><path d="m13 7 6 6m0-6-6 6" stroke-linecap="round"/></svg></button></div>
   <div class="ph-home"></div>
 </div></div></div><div class="hand-note hand-note--left" aria-hidden="true"><span>потыкай,<br>это&nbsp;живой<br>прототип</span><svg width="92" height="74" viewBox="0 0 92 74" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c30-2 58 12 72 42"/><path d="M64 48l14 6 4-15"/></svg></div><div class="uic-cap"><b>Ввод суммы</b><span>Живой прототип · RayPay</span></div></div>
-<div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="fingular" style="left:1008px;top:2064px"><img decoding="async" class="uic-phone-baked" src="experiments/wallet-ui.png" alt=""><div class="uic-phone"><video preload="none" src="experiments/fingular.mp4" loop muted playsinline></video></div><div class="uic-cap"><b>AHA · Fingular</b><span>Кейс · NeoBank, Малайзия</span></div></div>
+<div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="fingular" data-archived="1" style="left:1008px;top:2064px"><img decoding="async" class="uic-phone-baked" src="experiments/wallet-ui.png" alt=""><div class="uic-phone"><video preload="none" src="experiments/fingular.mp4" loop muted playsinline></video></div><div class="uic-cap"><b>AHA · Fingular</b><span>Кейс · NeoBank, Малайзия</span></div></div>
+<div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="wallet" style="left:1008px;top:2064px"><div class="uic-phone"><img decoding="async" src="cases/wallet/home-dark.png" alt=""></div><div class="uic-phone"><img decoding="async" src="cases/wallet/amount.png" alt=""></div><div class="uic-cap"><b>Кошелёк AHA</b><span>Кейс · от&nbsp;концепта до&nbsp;iOS-приложения</span></div></div>
 <div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="ott" style="left:2016px;top:2064px"><div class="uic-phone ott-phone"><img decoding="async" src="cases/ott/new-serp.jpg" alt="Выдача отелей в новом UI"></div><div class="uic-phone ott-phone"><img decoding="async" src="cases/ott/new-filters.jpg" alt="Фильтры в новом UI"></div><div class="uic-cap"><b>OneTwoTrip</b><span>Кейс · travel</span></div></div>
 <div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="fingular2" style="left:3024px;top:2064px"><div class="uic-phone"><img decoding="async" src="projects/fingular2/offer-after.jpg" alt="Экран оффера после редизайна"></div><div class="uic-cap"><b>Trust Paisa · Fingular</b><span>Кейс · экран оффера, Индия</span></div></div>
 <div class="uic-card uic-card--block uic-card--demo" data-cat="ui" style="left:0px;top:2752px"><img decoding="async" src="experiments/MVP-11.jpg" alt=""><div class="uic-cap"><b>Purples</b><span>Профиль специалиста</span></div></div>
@@ -1858,6 +1859,158 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
     </article>
   </template>
 
+  <template id="ui-case-wallet"><article class="ca-article">
+      <header class="ca-hero ca-brief">
+        <div class="cb-crumbs"><span>Концепт</span><span>iOS · SwiftUI</span></div>
+        <h1 class="cb-statement">Кошелёк AHA</h1>
+        <p class="ca-lede">Нарисовал новый концепт кошелька и&nbsp;сам собрал по&nbsp;нему нативное iOS-приложение&nbsp;— не&nbsp;прототип для&nbsp;показа, а&nbsp;основу, которую инженеры смогут прочитать и&nbsp;продолжить.</p>
+      </header>
+
+      <section class="ca-section">
+        <h2>Итог</h2>
+        <div class="ca-metrics">
+          <div class="ca-metric"><div class="ca-metric-value">1&nbsp;236</div><div class="ca-metric-label">Тестов, все зелёные</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">0</div><div class="ca-metric-label">Сторонних зависимостей</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">6</div><div class="ca-metric-label">Архитектурных решений записаны в&nbsp;ADR</div></div>
+        </div>
+      </section>
+
+      <section class="ca-section" data-toc="context">
+        <h2>Контекст</h2>
+        <p>AHA&nbsp;— электронный кошелёк для&nbsp;Малайзии: баланс в&nbsp;ринггитах, переводы DuitNow, пополнение через FPX, оплата счетов и&nbsp;виртуальная карта. От&nbsp;прошлой версии остались сценарии и&nbsp;одноэкранный прототип на&nbsp;SwiftUI.</p>
+        <p>Я&nbsp;сделал новый визуальный концепт в&nbsp;Figma и&nbsp;поставил себе задачу шире макетов: перенести старые сценарии в&nbsp;новый вид в&nbsp;настоящем приложении. Безопасном, проверяемом тестами и&nbsp;готовом к&nbsp;подключению бэкенда.</p>
+      </section>
+
+      <section class="ca-section" data-toc="concept" data-toc-label="Концепт">
+        <h2>Концепт</h2>
+        <p>Главная отвечает на&nbsp;первый вопрос&nbsp;— сколько у&nbsp;меня денег&nbsp;— и&nbsp;сразу даёт три главных действия: пополнить, перевести, оплатить счёт. Плашка верификации объясняет, зачем её проходить: вырастут лимиты. Каждый экран сделан в&nbsp;тёмной и&nbsp;светлой теме.</p>
+      </section>
+
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--3">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/welcome.png" alt="Экран приветствия"></div>
+            <figcaption>Приветствие</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-dark.png" alt="Главная в тёмной теме"></div>
+            <figcaption>Главная</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-light.png" alt="Главная в светлой теме"></div>
+            <figcaption>Светлая тема</figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <p>Перевод&nbsp;— в&nbsp;три шага: выбрать контакт, ввести сумму на&nbsp;своей клавиатуре, увидеть результат. Под&nbsp;суммой всегда видно, с&nbsp;какого кошелька и&nbsp;сколько на&nbsp;нём осталось.</p>
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--3">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/contact.png" alt="Выбор получателя"></div>
+            <figcaption>Кому</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/amount.png" alt="Ввод суммы"></div>
+            <figcaption>Сколько</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/success.png" alt="Перевод выполнен"></div>
+            <figcaption>Готово</figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <section class="ca-section" data-toc="process" data-toc-label="Как собирал">
+        <h2>Как собирал</h2>
+        <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека&nbsp;→ план&nbsp;→ сабагенты&nbsp;→ тесты&nbsp;→ ревью. Сначала&nbsp;— спека архитектуры: цели, модули, безопасность, что&nbsp;не&nbsp;делаем в&nbsp;этой итерации. Затем дорожная карта из&nbsp;шести планов, и&nbsp;у&nbsp;неё одно жёсткое правило:</p>
+        <p class="ca-quote">Каждый план заканчивается зелёными тестами и&nbsp;рабочим приращением. План пишется целиком только перед тем, как его выполнять, чтобы он&nbsp;опирался на&nbsp;уже готовые интерфейсы, а&nbsp;не&nbsp;на&nbsp;угаданные.</p>
+        <div class="ca-roadmap">
+          <div class="ca-roadmap-item ca-roadmap-item--done">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 1</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
+            </div>
+            <h4 class="ca-roadmap-title">Основа: модели, сеть, безопасность, мок-бэкенд</h4>
+          </div>
+          <div class="ca-roadmap-item ca-roadmap-item--done">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 2</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
+            </div>
+            <h4 class="ca-roadmap-title">Дизайн-система из&nbsp;Figma и&nbsp;каркас приложения, CI</h4>
+          </div>
+          <div class="ca-roadmap-item ca-roadmap-item--done">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 3</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
+            </div>
+            <h4 class="ca-roadmap-title">Вход, верификация, активация</h4>
+          </div>
+          <div class="ca-roadmap-item ca-roadmap-item--next">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 4</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
+            </div>
+            <h4 class="ca-roadmap-title">Главная и&nbsp;платежи</h4>
+          </div>
+          <div class="ca-roadmap-item ca-roadmap-item--next">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 5</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
+            </div>
+            <h4 class="ca-roadmap-title">Карта и&nbsp;настройки</h4>
+          </div>
+          <div class="ca-roadmap-item ca-roadmap-item--next">
+            <div class="ca-roadmap-dot"></div>
+            <div class="ca-roadmap-meta">
+              <span class="ca-roadmap-date">План 6</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
+            </div>
+            <h4 class="ca-roadmap-title">Малайский язык, доступность, финальные UI-тесты</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="ca-section" data-toc="design-system" data-toc-label="Дизайн-система">
+        <h2>Дизайн-система&nbsp;— из&nbsp;макета в&nbsp;код</h2>
+        <p>Токены взяты из&nbsp;UI-кита в&nbsp;Figma: цвета в&nbsp;обеих темах, шрифтовая шкала с&nbsp;Dynamic Type, отступы, скругления, тени. Чтобы сверять код с&nbsp;макетом, в&nbsp;проекте есть отдельное приложение-галерея: оно показывает каждый компонент в&nbsp;симуляторе.</p>
+      </section>
+
+      <section class="ca-section" data-toc="decisions" data-toc-label="Решения">
+        <h2>Решения, которые записал</h2>
+        <p>Каждое заметное решение оформлено как ADR: контекст, решение, последствия. Например, бэкенда ещё нет, а&nbsp;демо и&nbsp;UI-тестам нужно реалистичное поведение: коды ошибок, блокировки после неверного PIN, одноразовые токены. Поэтому мок отвечает на&nbsp;настоящие сетевые запросы, и&nbsp;весь клиентский стек работает так&nbsp;же, как&nbsp;с&nbsp;живым сервером.</p>
+        <p>Мок не&nbsp;должен попасть к&nbsp;пользователям, и&nbsp;первая идея&nbsp;— вырезать его при&nbsp;сборке&nbsp;— не&nbsp;сработала: исполняемый файл сохраняет публичные символы подключённых пакетов. Решение&nbsp;— отдельная сборка для&nbsp;демо, а&nbsp;CI проверяет, что&nbsp;в&nbsp;боевой сборке нет ни&nbsp;одного следа мока.</p>
+        <p>Безопасность заложена с&nbsp;начала: PIN проверяется на&nbsp;сервере, а&nbsp;не&nbsp;на&nbsp;телефоне; суммы и&nbsp;коды скрываются в&nbsp;переключателе приложений; распознавание документа MyKad работает прямо на&nbsp;устройстве.</p>
+      </section>
+
+      <section class="ca-section" data-toc="tests" data-toc-label="Тесты">
+        <h2>Тесты</h2>
+        <p>Тест пишется до&nbsp;кода и&nbsp;сначала должен упасть. Названия тестов читаются как&nbsp;требования&nbsp;— так&nbsp;их проверяет не&nbsp;только разработчик. Вот реальный вывод одного из&nbsp;прогонов:</p>
+      </section>
+      <figure class="ca-figure"><div class="ott-tree"><pre>✔ lockDropsAccessTokenAndWalletData()
+✔ lockDuringLogoutDoesNothing()
+✔ concurrentLogoutsShareTheOutcome()
+✔ pinUnlockFinishingDuringLogoutDoesNotOpenHome()
+✔ unlockWaitsForAPendingLock()
+✔ failedVersionCheckFailsOpen()
+✔ failedWipeStillLogsOutLocally()
+…
+✔ 1 236 tests in 9 runs passed, 0 failed</pre></div></figure>
+
+      <section class="ca-section" data-toc="outcomes">
+        <h2>Что получилось</h2>
+        <p>В&nbsp;приложении работают приветствие, вход по&nbsp;телефону с&nbsp;кодом из&nbsp;SMS или&nbsp;звонка, экран блокировки, подтверждение нового устройства, верификация с&nbsp;распознаванием MyKad, активация, PIN и&nbsp;Face ID. Главная и&nbsp;платежи&nbsp;— следующий план.</p>
+        <p>Это концепт: до&nbsp;пользователей он&nbsp;не&nbsp;дошёл, приложение работает против мока по&nbsp;контракту API. После запуска я&nbsp;бы смотрел, какая доля людей проходит верификацию и&nbsp;активацию до&nbsp;конца, сколько времени проходит до&nbsp;первого перевода и&nbsp;на&nbsp;каком шаге верификации чаще всего бросают.</p>
+      </section>
+    </article>
+  </template>
+
   <template id="ui-case-fingular2"><article class="ca-article">
       <header class="ca-hero ca-brief">
         <div class="cb-crumbs"><span>Senior продуктовый дизайнер</span><span>Август 2025&nbsp;— Июль 2026</span></div>
@@ -1919,7 +2072,7 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
   <script src="assets/proto.js?v=20261122-1440"><\/script>
 </body>
 </html>
-`,`text/html`),Gs=Ws.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Ks=e=>{let t=Ws.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},Js={about:0,product:1,build:2,ui:3},Ys={"proto-amount":`experiments/Enter Amount.png`,"proto-otp":`experiments/OTP.png`,cv:`avatar.jpg`},Xs=[`ott`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function Zs(e){if(!e)return[];let t=Ws.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var Qs=[...Ws.querySelectorAll(`.ui-canvas-world > .uic-card`)],$s=!new URLSearchParams(location.search).has(`head`);function ec(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ws.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
+`,`text/html`),Gs=Ws.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Ks=e=>{let t=Ws.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},Js={about:0,product:1,build:2,ui:3},Ys={"proto-amount":`experiments/Enter Amount.png`,"proto-otp":`experiments/OTP.png`,cv:`avatar.jpg`},Xs=[`ott`,`wallet`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function Zs(e){if(!e)return[];let t=Ws.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var Qs=[...Ws.querySelectorAll(`.ui-canvas-world > .uic-card:not([data-archived])`)],$s=!new URLSearchParams(location.search).has(`head`);function ec(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ws.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
   <section class="bt bt-intro">
     <span class="bt-now"><i></i>сейчас в&nbsp;OneTwoTrip</span>
     <button type="button" class="ab-avatar" data-cell="3.3" data-cell-tall="5.3" aria-label="Пиксельный я: нажми, чтобы он отреагировал"></button>
