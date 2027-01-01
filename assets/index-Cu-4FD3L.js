@@ -1965,7 +1965,7 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
           </div>
         </div>
       </figure>
-      <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full"><img src="cases/wallet/states.jpg" alt="Карта состояний перевода в Figma"></div></figure>
+      <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full ca-figure-grid--wide"><img src="cases/wallet/states.jpg" alt="Карта состояний перевода в Figma"></div></figure>
 
       <section class="ca-section" data-toc="process" data-toc-label="Как собирал">
         <h2>Как собирал</h2>
