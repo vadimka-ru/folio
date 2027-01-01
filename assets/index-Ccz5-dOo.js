@@ -1078,8 +1078,8 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
         <p>После интеграции компонент стал реализовываться примерно вдвое быстрее, без&nbsp;расхождений между Figma и&nbsp;кодом.</p>
       </section>
 
-      <section class="ca-section" data-toc="outcomes">
-        <h2>Дорожная карта</h2>
+      <section class="ca-section" data-toc="outcomes" data-toc-label="Что делали">
+        <h2>Что делали</h2>
         <p><strong>1. Стартовая дизайн-система.</strong> Простой шаблон DS&nbsp;— и&nbsp;в&nbsp;Figma, и&nbsp;в&nbsp;коде. Кодовая база структурирована так, чтобы парсер надёжно применял стили к&nbsp;фиксированной архитектуре. Эта система&nbsp;— основа для&nbsp;демонстрации и&nbsp;масштабирования решения.</p>
       </section>
 
@@ -1090,7 +1090,7 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
       </figure>
 
       <section class="ca-section">
-        <p><strong>2. Сервисный слой вокруг парсера.</strong> Сейчас разрабатываем сервис, который позволяет:</p>
+        <p><strong>2. Сервисный слой вокруг парсера.</strong> Начали разрабатывать сервис, который позволял&nbsp;бы:</p>
         <ul>
           <li>связывать Figma-компоненты с&nbsp;компонентами в&nbsp;коде;</li>
           <li>проверять корректность переноса стилей;</li>
@@ -1146,11 +1146,11 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
             </div>
             <h4 class="ca-roadmap-title">Подробная документация</h4>
           </div>
-          <div class="ca-roadmap-item ca-roadmap-item--done">
+          <div class="ca-roadmap-item ca-roadmap-item--next">
             <div class="ca-roadmap-dot"></div>
             <div class="ca-roadmap-meta">
               <span class="ca-roadmap-date">Ноябрь 2025&nbsp;— май 2026</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--done">Отменено</span>
+              <span class="ca-roadmap-pill ca-roadmap-pill--next">Отменено</span>
             </div>
             <h4 class="ca-roadmap-title">Synapse UI Bridge</h4>
             <div class="ca-roadmap-sub">Парсер, упакованный в&nbsp;продукт</div>
