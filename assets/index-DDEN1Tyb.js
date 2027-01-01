@@ -985,7 +985,7 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
   <div class="ph-home"></div>
 </div></div></div><div class="hand-note hand-note--left" aria-hidden="true"><span>потыкай,<br>это&nbsp;живой<br>прототип</span><svg width="92" height="74" viewBox="0 0 92 74" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c30-2 58 12 72 42"/><path d="M64 48l14 6 4-15"/></svg></div><div class="uic-cap"><b>Кошелёк AHA</b><span>Живой прототип · перевод</span></div></div>
 <div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="fingular" data-archived="1" style="left:1008px;top:2064px"><img decoding="async" class="uic-phone-baked" src="experiments/wallet-ui.png" alt=""><div class="uic-phone"><video preload="none" src="experiments/fingular.mp4" loop muted playsinline></video></div><div class="uic-cap"><b>AHA · Fingular</b><span>Кейс · NeoBank, Малайзия</span></div></div>
-<div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="wallet" style="left:1008px;top:2064px"><div class="uic-phone"><img decoding="async" src="cases/wallet/home-dark.png" alt=""></div><div class="uic-phone"><img decoding="async" src="cases/wallet/amount.png" alt=""></div><div class="uic-cap"><b>Кошелёк AHA</b><span>Кейс · от&nbsp;концепта до&nbsp;iOS-приложения</span></div></div>
+<div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="wallet" style="left:1008px;top:2064px"><div class="uic-phone"><img decoding="async" src="cases/wallet/home-light.jpg" alt=""></div><div class="uic-phone"><img decoding="async" src="cases/wallet/card-frozen.jpg" alt=""></div><div class="uic-cap"><b>Кошелёк AHA</b><span>Кейс · от&nbsp;концепта до&nbsp;приложения на&nbsp;React&nbsp;Native</span></div></div>
 <div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="ott" style="left:2016px;top:2064px"><div class="uic-phone ott-phone"><img decoding="async" src="cases/ott/new-serp.jpg" alt="Выдача отелей в новом UI"></div><div class="uic-phone ott-phone"><img decoding="async" src="cases/ott/new-filters.jpg" alt="Фильтры в новом UI"></div><div class="uic-cap"><b>OneTwoTrip</b><span>Кейс · travel</span></div></div>
 <div class="uic-card uic-card--block uic-card--duo" data-cat="product" data-case="fingular2" style="left:3024px;top:2064px"><div class="uic-phone"><img decoding="async" src="projects/fingular2/offer-after.jpg" alt="Экран оффера после редизайна"></div><div class="uic-cap"><b>Trust Paisa · Fingular</b><span>Кейс · экран оффера, Индия</span></div></div>
 <div class="uic-card uic-card--block uic-card--demo" data-cat="ui" data-archived="1" style="left:0px;top:2752px"><img decoding="async" src="experiments/MVP-11.jpg" alt=""><div class="uic-cap"><b>Purples</b><span>Профиль специалиста</span></div></div>
@@ -1859,229 +1859,147 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
 
   <template id="ui-case-wallet"><article class="ca-article">
       <header class="ca-hero ca-brief">
-        <div class="cb-crumbs"><span>Концепт</span><span>iOS · SwiftUI</span></div>
+        <div class="cb-crumbs"><span>Концепт</span><span>React Native</span></div>
         <h1 class="cb-statement">Кошелёк AHA</h1>
-        <p class="ca-lede">Нарисовал новый концепт кошелька и&nbsp;сам собрал по&nbsp;нему нативное iOS-приложение&nbsp;— не&nbsp;прототип для&nbsp;показа, а&nbsp;основу, которую инженеры смогут прочитать и&nbsp;продолжить.</p>
+        <p class="ca-lede">Нарисовал новый концепт кошелька со&nbsp;всеми состояниями и&nbsp;сам собрал по&nbsp;нему приложение на&nbsp;React Native. Это не&nbsp;прототип для&nbsp;показа, а&nbsp;основа, которую инженеры смогут прочитать и&nbsp;продолжить.</p>
       </header>
+
+      <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full"><video src="cases/wallet/showreel.mp4" poster="cases/wallet/showreel.jpg" aria-label="Шоурил AhaPay: пополнение, перевод, оплата по QR, карта, счета и расходы" autoplay loop muted playsinline></video></div></figure>
 
       <section class="ca-section">
         <h2>Итог</h2>
         <div class="ca-metrics">
-          <div class="ca-metric"><div class="ca-metric-value">1&nbsp;236</div><div class="ca-metric-label">Тестов, все зелёные</div></div>
-          <div class="ca-metric"><div class="ca-metric-value">0</div><div class="ca-metric-label">Сторонних зависимостей</div></div>
-          <div class="ca-metric"><div class="ca-metric-value">6</div><div class="ca-metric-label">Архитектурных решений записаны в&nbsp;ADR</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">~250</div><div class="ca-metric-label">Экранов и&nbsp;состояний в&nbsp;Figma</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">79</div><div class="ca-metric-label">Сценариев открываются в&nbsp;приложении сразу, вместе с&nbsp;ошибками</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">347</div><div class="ca-metric-label">Тестов, все зелёные</div></div>
         </div>
       </section>
 
       <section class="ca-section" data-toc="context">
         <h2>Контекст</h2>
-        <p>AHA&nbsp;— электронный кошелёк для&nbsp;Малайзии: баланс в&nbsp;ринггитах, переводы DuitNow, пополнение через FPX, оплата счетов и&nbsp;виртуальная карта. От&nbsp;прошлой версии остались сценарии и&nbsp;одноэкранный прототип на&nbsp;SwiftUI.</p>
-        <p><b>Почему сам.</b> Любое визуальное улучшение в&nbsp;продукте упиралось в&nbsp;цену реализации: новую дизайн-систему считали долгой и&nbsp;дорогой, и&nbsp;продукт оставался на&nbsp;старой. Я&nbsp;решил снять этот аргумент: нарисовал новый концепт кошелька и&nbsp;сам собрал его в&nbsp;нативное приложение, с&nbsp;тестами и&nbsp;документацией. Чтобы спор шёл не&nbsp;о&nbsp;том, можно&nbsp;ли, а&nbsp;о&nbsp;том, что уже работает.</p>
-        <p>Задачу поставил шире макетов: перенести старые сценарии в&nbsp;новый вид в&nbsp;настоящем приложении. Безопасном, проверяемом тестами и&nbsp;готовом к&nbsp;подключению бэкенда.</p>
+        <p>AHA&nbsp;— электронный кошелёк для&nbsp;Малайзии: баланс в&nbsp;ринггитах, переводы DuitNow, пополнение через FPX, оплата счетов и&nbsp;виртуальная карта.</p>
+        <p><b>Почему сам.</b> Любое визуальное улучшение в&nbsp;продукте упиралось в&nbsp;цену реализации: новую дизайн-систему считали долгой и&nbsp;дорогой, и&nbsp;продукт оставался на&nbsp;старой. Я&nbsp;решил снять этот аргумент: нарисовал новый концепт и&nbsp;сам собрал его в&nbsp;приложение, с&nbsp;тестами и&nbsp;документацией. Чтобы спор шёл не&nbsp;о&nbsp;том, можно ли, а&nbsp;о&nbsp;том, что&nbsp;уже работает.</p>
+        <p><b>Почему React Native.</b> Первую версию я&nbsp;собрал на&nbsp;SwiftUI. Но&nbsp;нынешние приложения AHA написаны на&nbsp;React Native, и&nbsp;новый кошелёк на&nbsp;нём, скорее всего, будет проще встроить. Поэтому я&nbsp;перенёс всё туда, а&nbsp;версия на&nbsp;SwiftUI осталась эталоном: по&nbsp;ней сверял вид и&nbsp;поведение.</p>
       </section>
 
       <section class="ca-section" data-toc="concept" data-toc-label="Концепт">
         <h2>Концепт</h2>
-        <p>Главная отвечает на&nbsp;первый вопрос&nbsp;— сколько у&nbsp;меня денег&nbsp;— и&nbsp;сразу даёт три главных действия: пополнить, перевести, оплатить счёт. Плашка верификации объясняет, зачем её проходить: вырастут лимиты. Каждый экран сделан в&nbsp;тёмной и&nbsp;светлой теме.</p>
+        <p>Главная отвечает на&nbsp;первый вопрос&nbsp;— сколько у&nbsp;меня денег&nbsp;— и&nbsp;сразу даёт три действия: пополнить, перевести, оплатить счёт. Траты за&nbsp;месяц собраны в&nbsp;кольцо по&nbsp;категориям. Все экраны есть в&nbsp;светлой и&nbsp;тёмной теме.</p>
       </section>
-
       <figure class="ca-figure">
         <div class="ca-figure-grid ca-figure-grid--3">
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/welcome.png" alt="Экран приветствия"></div>
-            <figcaption>Приветствие</figcaption>
-          </div>
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-dark.png" alt="Главная в тёмной теме"></div>
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-light.jpg" alt="Главная с балансом"></div>
             <figcaption>Главная</figcaption>
           </div>
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-light.png" alt="Главная в светлой теме"></div>
-            <figcaption>Светлая тема</figcaption>
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-dark.jpg" alt="Главная в тёмной теме"></div>
+            <figcaption>Тёмная тема</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/month.jpg" alt="Траты за месяц по категориям"></div>
+            <figcaption>Траты за&nbsp;месяц</figcaption>
           </div>
         </div>
       </figure>
 
-      <p>Перевод&nbsp;— в&nbsp;три шага: выбрать контакт, ввести сумму на&nbsp;своей клавиатуре, увидеть результат. Под&nbsp;суммой всегда видно, с&nbsp;какого кошелька и&nbsp;сколько на&nbsp;нём осталось.</p>
-      <figure class="ca-figure">
-        <div class="ca-figure-grid ca-figure-grid--3">
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/contact.png" alt="Выбор получателя"></div>
-            <figcaption>Кому</figcaption>
-          </div>
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/amount.png" alt="Ввод суммы"></div>
-            <figcaption>Сколько</figcaption>
-          </div>
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/success.png" alt="Перевод выполнен"></div>
-            <figcaption>Готово</figcaption>
-          </div>
-        </div>
-      </figure>
-
-      <p>Вход&nbsp;— по&nbsp;номеру телефона и&nbsp;коду из&nbsp;SMS. В&nbsp;профиле&nbsp;— контакты, язык, PIN и&nbsp;Face ID; если почта не&nbsp;подтверждена, рядом сразу видно, что это закрывает.</p>
-      <figure class="ca-figure">
-        <div class="ca-figure-grid ca-figure-grid--3">
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/login.png" alt="Вход по номеру телефона"></div>
-            <figcaption>Вход</figcaption>
-          </div>
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/otp.png" alt="Ввод кода из SMS"></div>
-            <figcaption>Код из&nbsp;SMS</figcaption>
-          </div>
-          <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/profile-dark.png" alt="Профиль и настройки"></div>
-            <figcaption>Профиль</figcaption>
-          </div>
-        </div>
-      </figure>
-
-      <section class="ca-section" data-toc="live" data-toc-label="Живые прототипы">
-        <h2>Потрогать</h2>
-        <p>Два сценария собраны живыми прототипами&nbsp;— на&nbsp;кнопки можно нажимать. Вход: приветствие и&nbsp;код из&nbsp;SMS. Перевод: ввод суммы, кнопка не&nbsp;даст отправить больше, чем лежит на&nbsp;кошельке.</p>
+      <section class="ca-section" data-toc="flows" data-toc-label="Сценарии">
+        <h2>Сценарии в&nbsp;приложении</h2>
+        <p>Это записи самого приложения, не&nbsp;анимация макетов. В&nbsp;переводе сначала выбираешь человека, потом сумму; имя и&nbsp;комиссия видны до&nbsp;отправки. QR считывается сам, остаётся проверить сумму. Карту можно выбрать, выпустить и&nbsp;заморозить, и&nbsp;тогда она покрывается инеем.</p>
       </section>
-      <figure class="ca-figure wallet-live"><div class="proto-pair"><div class="ph-slot"><div class="ph ph--dark" data-proto="welcome"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
-  <div class="pw-logo"><img src="cases/wallet/aha-logo.svg" width="69" height="31" alt="AHA"></div>
-  <div class="pw-art"><img decoding="async" src="projects/raypay-wallet.png" alt=""></div>
-  <div class="pw-title">Your money always with you</div>
-  <div class="pw-sub">Send, save and spend in one place</div>
-  <div class="pw-pager"><i class="on"></i><i></i><i></i></div>
-  <button class="pw-cta" data-k="start">Start experience</button>
-  <div class="ph-home"></div>
-</div></div><div class="ph-slot"><div class="ph ph--dark" data-proto="otp"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
-  <span class="po-back"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6"/></svg></span>
-  <div class="po-title">Enter code</div>
-  <div class="po-sub">We have sent the code to your number</div>
-  <div class="po-num">+60 123 123123</div>
-  <div class="po-boxes"><i></i><i></i><i></i><i></i></div>
-  <div class="po-resend">Resend code <span class="po-sec">59</span>s</div>
-  <button class="po-chip" data-k="fill">1234</button>
-  <div class="ph-keypad"><button class="pk" data-k="1">1</button><button class="pk" data-k="2">2</button><button class="pk" data-k="3">3</button><button class="pk" data-k="4">4</button><button class="pk" data-k="5">5</button><button class="pk" data-k="6">6</button><button class="pk" data-k="7">7</button><button class="pk" data-k="8">8</button><button class="pk" data-k="9">9</button><button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button><button class="pk pk--ghost" data-k="del" aria-label="Стереть"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8 6-8Z"/><path d="m13 7 6 6m0-6-6 6" stroke-linecap="round"/></svg></button></div>
-  <div class="ph-home"></div>
-</div></div></div></figure>
-      <figure class="ca-figure wallet-live"><div class="proto-pair"><div class="ph-slot"><div class="ph ph--dark" data-proto="amount" data-script="1 0 0 0 wait go"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
-  <div class="pa-head"><span class="pa-back"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6"/></svg></span><span>Send to</span></div>
-  <div class="pa-contact"><img decoding="async" src="projects/raypay-avatar.png" alt=""><div><div class="pa-label">Phone</div><div class="pa-num">+60 7987 654321</div></div></div>
-  <div class="pa-card">
-    <div class="pa-amount"><span class="pa-cur">RM</span><span class="pa-digits"></span><span class="pa-caret"></span></div>
-    <div class="pa-wallet"><span class="pa-wicon"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="1" width="20" height="16" rx="4"/><path d="M1 6h12M15 9.5h6v4h-6a2 2 0 0 1 0-4Z"/></svg></span><div><div class="pa-bal">RM 5,134.06</div><div class="pa-from">From Wallet *2441</div></div><span class="pa-edit"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="9.5"/><path d="m8 14 .5-2.5L14 6l2 2-5.5 5.5L8 14Z"/></svg></span></div>
-  </div>
-  <button class="pa-cta" data-k="go">Continue</button>
-  <div class="ph-keypad"><button class="pk" data-k="1">1</button><button class="pk" data-k="2">2</button><button class="pk" data-k="3">3</button><button class="pk" data-k="4">4</button><button class="pk" data-k="5">5</button><button class="pk" data-k="6">6</button><button class="pk" data-k="7">7</button><button class="pk" data-k="8">8</button><button class="pk" data-k="9">9</button><button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button><button class="pk pk--ghost" data-k="del" aria-label="Стереть"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8 6-8Z"/><path d="m13 7 6 6m0-6-6 6" stroke-linecap="round"/></svg></button></div>
-  <div class="ph-home"></div>
-</div></div><div class="ph-slot"><div class="ph ph--light" data-proto="amount" data-script="9 0 0 0 wait del del del del 2 5 0 wait go"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
-  <div class="pa-head"><span class="pa-back"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6"/></svg></span><span>Send to</span></div>
-  <div class="pa-contact"><img decoding="async" src="projects/raypay-avatar.png" alt=""><div><div class="pa-label">Phone</div><div class="pa-num">+60 7987 654321</div></div></div>
-  <div class="pa-card">
-    <div class="pa-amount"><span class="pa-cur">RM</span><span class="pa-digits"></span><span class="pa-caret"></span></div>
-    <div class="pa-wallet"><span class="pa-wicon"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="1" width="20" height="16" rx="4"/><path d="M1 6h12M15 9.5h6v4h-6a2 2 0 0 1 0-4Z"/></svg></span><div><div class="pa-bal">RM 5,134.06</div><div class="pa-from">From Wallet *2441</div></div><span class="pa-edit"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="9.5"/><path d="m8 14 .5-2.5L14 6l2 2-5.5 5.5L8 14Z"/></svg></span></div>
-  </div>
-  <button class="pa-cta" data-k="go">Continue</button>
-  <div class="ph-keypad"><button class="pk" data-k="1">1</button><button class="pk" data-k="2">2</button><button class="pk" data-k="3">3</button><button class="pk" data-k="4">4</button><button class="pk" data-k="5">5</button><button class="pk" data-k="6">6</button><button class="pk" data-k="7">7</button><button class="pk" data-k="8">8</button><button class="pk" data-k="9">9</button><button class="pk pk--ghost" data-k=".">.</button><button class="pk" data-k="0">0</button><button class="pk pk--ghost" data-k="del" aria-label="Стереть"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8 6-8Z"/><path d="m13 7 6 6m0-6-6 6" stroke-linecap="round"/></svg></button></div>
-  <div class="ph-home"></div>
-</div></div></div></figure>
-
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--3">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><video src="cases/wallet/send.mp4" aria-label="Перевод RM 120 по номеру телефона" autoplay loop muted playsinline></video></div>
+            <figcaption>Перевод</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><video src="cases/wallet/qr.mp4" aria-label="Оплата в кафе по QR" autoplay loop muted playsinline></video></div>
+            <figcaption>Оплата по&nbsp;QR</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><video src="cases/wallet/card.mp4" aria-label="Выбор, выпуск и заморозка виртуальной карты" autoplay loop muted playsinline></video></div>
+            <figcaption>Выпуск и&nbsp;заморозка карты</figcaption>
+          </div>
+        </div>
+      </figure>
 
       <section class="ca-section" data-toc="activation" data-toc-label="Активация кошелька">
         <h2>Активация кошелька</h2>
-        <p>Старый сценарий активации&nbsp;— шестьдесят шесть экранов&nbsp;— перерисовал в&nbsp;новом концепте и&nbsp;собрал живым прототипом. Его можно пройти самому: почта, код из&nbsp;письма, фото MyKad, адрес, код из&nbsp;SMS, PIN и&nbsp;Face&nbsp;ID. Переходы&nbsp;— как в&nbsp;iOS: шапка и&nbsp;клавиатура остаются на&nbsp;месте, камера выезжает снизу, выбор штата и&nbsp;города открывается шторкой, назад&nbsp;— свайпом от&nbsp;левого края. Ошибки настоящие: неверный код или несовпавший PIN не&nbsp;пропустят дальше.</p>
+        <p>Чтобы открыть кошелёк, нужен MyKad&nbsp;— малайзийское удостоверение. Камера подсказывает, что&nbsp;не&nbsp;так: карта не&nbsp;в&nbsp;рамке, блик, держи ровно. Снимок делается сам, текст распознаётся прямо на&nbsp;телефоне, и&nbsp;поля заполняются. Человеку остаётся проверить.</p>
       </section>
-      <figure class="ca-figure wallet-live"><div class="pv-demo"><div class="ph-slot"><div class="ph ph--light pv" data-proto="activate"><div class="ph-status"><span class="ph-time">9:41</span><span class="ph-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.1-1.2A9.8 9.8 0 0 0 8 1 9.8 9.8 0 0 0 1.2 3.6l1.1 1.2C3.8 3.4 5.8 2.6 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.2A6.6 6.6 0 0 0 8 4.2c-1.7 0-3.3.6-4.5 1.7l1.1 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div><div class="ph-island"></div>
-  <div class="pv-app"><div class="pv-stack"></div></div>
-  <div class="ph-home"></div>
-</div></div><div class="pv-ctrl">
-  <button class="pv-round" data-theme-toggle aria-label="Тёмная тема" title="Тема"><svg class="i-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M15.5 10.6A6.8 6.8 0 0 1 7.4 2.5a6.8 6.8 0 1 0 8.1 8.1Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.2v1.6M9 15.2v1.6M1.2 9h1.6M15.2 9h1.6M3.5 3.5l1.1 1.1M13.4 13.4l1.1 1.1M3.5 14.5l1.1-1.1M13.4 4.6l1.1-1.1"/></svg></button>
-  <button class="pv-round" data-restart aria-label="Начать заново" title="Начать заново"><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 7A5.2 5.2 0 1 0 3.4 3.2"/><path d="M1.5 1.5v3h3"/></svg></button>
-</div></div></figure>
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--3">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/activate.jpg" alt="Экран активации кошелька"></div>
+            <figcaption>Начало</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><video src="cases/wallet/scan.mp4" aria-label="Камера сканирует MyKad и подсказывает про блик" autoplay loop muted playsinline></video></div>
+            <figcaption>Скан MyKad</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/details.jpg" alt="Данные, распознанные с MyKad"></div>
+            <figcaption>Проверка данных</figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <section class="ca-section" data-toc="states" data-toc-label="Состояния">
+        <h2>Когда что-то&nbsp;идёт не&nbsp;так</h2>
+        <p>Каждый сценарий в&nbsp;Figma&nbsp;— это основной путь, ошибки ввода, сбои и&nbsp;заметки, почему экран такой. Правило одно: не&nbsp;оставлять человека в&nbsp;тупике. Не&nbsp;хватает денег&nbsp;— кнопка предлагает пополнить ровно на&nbsp;недостающую сумму. Банк молчит&nbsp;— просим не&nbsp;отправлять второй раз, чтобы деньги не&nbsp;ушли дважды. QR оказался от&nbsp;Wi-Fi&nbsp;— говорим, какой искать. Под&nbsp;экранами&nbsp;— часть карты состояний для&nbsp;перевода.</p>
+      </section>
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--3">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/nomoney.jpg" alt="Не хватает RM 50, кнопка предлагает пополнить"></div>
+            <figcaption>Не&nbsp;хватает денег</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/longer.jpg" alt="Ждём ответа банка"></div>
+            <figcaption>Банк не&nbsp;отвечает</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/notqr.jpg" alt="QR от Wi-Fi вместо платёжного"></div>
+            <figcaption>Это не&nbsp;платёжный QR</figcaption>
+          </div>
+        </div>
+      </figure>
+      <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full"><img src="cases/wallet/states.jpg" alt="Карта состояний перевода в Figma"></div></figure>
 
       <section class="ca-section" data-toc="process" data-toc-label="Как собирал">
         <h2>Как собирал</h2>
-        <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека&nbsp;→ план&nbsp;→ сабагенты&nbsp;→ тесты&nbsp;→ ревью. Сначала&nbsp;— спека архитектуры: цели, модули, безопасность, что&nbsp;не&nbsp;делаем в&nbsp;этой итерации. Затем дорожная карта из&nbsp;шести планов, и&nbsp;у&nbsp;неё одно жёсткое правило:</p>
-        <p class="ca-quote">Каждый план заканчивается зелёными тестами и&nbsp;рабочим приращением. План пишется целиком только перед тем, как его выполнять, чтобы он&nbsp;опирался на&nbsp;уже готовые интерфейсы, а&nbsp;не&nbsp;на&nbsp;угаданные.</p>
-        <div class="ca-roadmap">
-          <div class="ca-roadmap-item ca-roadmap-item--done">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 1</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
-            </div>
-            <h4 class="ca-roadmap-title">Основа: модели, сеть, безопасность, мок-бэкенд</h4>
-          </div>
-          <div class="ca-roadmap-item ca-roadmap-item--done">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 2</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
-            </div>
-            <h4 class="ca-roadmap-title">Дизайн-система из&nbsp;Figma и&nbsp;каркас приложения, CI</h4>
-          </div>
-          <div class="ca-roadmap-item ca-roadmap-item--done">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 3</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--done">Готово</span>
-            </div>
-            <h4 class="ca-roadmap-title">Вход, верификация, активация</h4>
-          </div>
-          <div class="ca-roadmap-item ca-roadmap-item--next">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 4</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
-            </div>
-            <h4 class="ca-roadmap-title">Главная и&nbsp;платежи</h4>
-          </div>
-          <div class="ca-roadmap-item ca-roadmap-item--next">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 5</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
-            </div>
-            <h4 class="ca-roadmap-title">Карта и&nbsp;настройки</h4>
-          </div>
-          <div class="ca-roadmap-item ca-roadmap-item--next">
-            <div class="ca-roadmap-dot"></div>
-            <div class="ca-roadmap-meta">
-              <span class="ca-roadmap-date">План 6</span>
-              <span class="ca-roadmap-pill ca-roadmap-pill--next">Дальше</span>
-            </div>
-            <h4 class="ca-roadmap-title">Малайский язык, доступность, финальные UI-тесты</h4>
-          </div>
-        </div>
-      </section>
-
-      <section class="ca-section" data-toc="design-system" data-toc-label="Дизайн-система">
-        <h2>Дизайн-система&nbsp;— из&nbsp;макета в&nbsp;код</h2>
-        <p>Токены взяты из&nbsp;UI-кита в&nbsp;Figma: цвета в&nbsp;обеих темах, шрифтовая шкала с&nbsp;Dynamic Type, отступы, скругления, тени. Чтобы сверять код с&nbsp;макетом, в&nbsp;проекте есть отдельное приложение-галерея: оно показывает каждый компонент в&nbsp;симуляторе.</p>
+        <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека → план → сабагенты → тесты → ревью. Каждый план заканчивается зелёными тестами и&nbsp;рабочим приращением, а&nbsp;следующий пишется целиком, только когда готов предыдущий: так он&nbsp;опирается на&nbsp;настоящие интерфейсы, а&nbsp;не&nbsp;на&nbsp;угаданные.</p>
+        <p>Чтобы показать или проверить редкий экран, не&nbsp;нужно до&nbsp;него добираться. Касание тремя пальцами открывает список сценариев: заблокированный номер, нет связи, исчерпан лимит, неизвестный ответ банка.</p>
+        <p>Шоурил в&nbsp;начале кейса тоже собран кодом, из&nbsp;тех же&nbsp;компонентов, что&nbsp;и&nbsp;приложение.</p>
       </section>
 
       <section class="ca-section" data-toc="decisions" data-toc-label="Решения">
-        <h2>Решения, которые записал</h2>
-        <p>Каждое заметное решение оформлено как ADR: контекст, решение, последствия. Например, бэкенда ещё нет, а&nbsp;демо и&nbsp;UI-тестам нужно реалистичное поведение: коды ошибок, блокировки после неверного PIN, одноразовые токены. Поэтому мок отвечает на&nbsp;настоящие сетевые запросы, и&nbsp;весь клиентский стек работает так&nbsp;же, как&nbsp;с&nbsp;живым сервером.</p>
-        <p>Мок не&nbsp;должен попасть к&nbsp;пользователям, и&nbsp;первая идея&nbsp;— вырезать его при&nbsp;сборке&nbsp;— не&nbsp;сработала: исполняемый файл сохраняет публичные символы подключённых пакетов. Решение&nbsp;— отдельная сборка для&nbsp;демо, а&nbsp;CI проверяет, что&nbsp;в&nbsp;боевой сборке нет ни&nbsp;одного следа мока.</p>
-        <p>Безопасность заложена с&nbsp;начала: PIN проверяется на&nbsp;сервере, а&nbsp;не&nbsp;на&nbsp;телефоне; суммы и&nbsp;коды скрываются в&nbsp;переключателе приложений; распознавание документа MyKad работает прямо на&nbsp;устройстве.</p>
+        <h2>Решения внутри</h2>
+        <p><b>Деньги.</b> Суммы хранятся целым числом сенов, без&nbsp;дробей. У&nbsp;каждой попытки оплаты свой ключ, поэтому повтор не&nbsp;спишет деньги второй раз. Неудачей считается только отказ сервера: закрытая страница банка или обрыв связи ведут к&nbsp;проверке, а&nbsp;не&nbsp;к&nbsp;ошибке.</p>
+        <p><b>Безопасность.</b> PIN для&nbsp;платежа вводится на&nbsp;странице провайдера, приложение его не&nbsp;видит. Фото MyKad не&nbsp;записывается на&nbsp;диск. Номер и&nbsp;CVV карты показываются на&nbsp;30 секунд.</p>
+        <p><b>Мок вместо сервера.</b> Бэкенда для&nbsp;концепта нет, поэтому внутри демо-сборки работает свой, по&nbsp;контракту API: с&nbsp;ошибками, задержками и&nbsp;блокировками. В&nbsp;боевую сборку он&nbsp;попасть не&nbsp;может, это проверяет отдельный скрипт.</p>
       </section>
 
       <section class="ca-section" data-toc="tests" data-toc-label="Тесты">
         <h2>Тесты</h2>
-        <p>Тест пишется до&nbsp;кода и&nbsp;сначала должен упасть. Названия тестов читаются как&nbsp;требования&nbsp;— так&nbsp;их проверяет не&nbsp;только разработчик. Вот реальный вывод одного из&nbsp;прогонов:</p>
+        <p>Названия тестов читаются как требования, так их проверит не&nbsp;только разработчик. Несколько из&nbsp;последнего прогона:</p>
       </section>
-      <figure class="ca-figure"><div class="ott-tree"><pre>✔ lockDropsAccessTokenAndWalletData()
-✔ lockDuringLogoutDoesNothing()
-✔ concurrentLogoutsShareTheOutcome()
-✔ pinUnlockFinishingDuringLogoutDoesNotOpenHome()
-✔ unlockWaitsForAPendingLock()
-✔ failedVersionCheckFailsOpen()
-✔ failedWipeStillLogsOutLocally()
+      <figure class="ca-figure"><div class="ott-tree"><pre>✓ sends once, with one key and one token
+✓ waits for a late answer and does not send again
+✓ sends nothing after a lock during the confirmation
+✓ asks for the face once by itself and falls back to the PIN
+✓ locks five minutes after the last touch
+✓ forgets the photo once the details are sent, and when the user leaves
 …
-✔ 1 236 tests in 9 runs passed, 0 failed</pre></div></figure>
+Test Suites: 30 passed, 30 total
+Tests:       347 passed, 347 total</pre></div></figure>
 
       <section class="ca-section" data-toc="outcomes">
-        <h2>Что получилось</h2>
-        <p>В&nbsp;приложении работают приветствие, вход по&nbsp;телефону с&nbsp;кодом из&nbsp;SMS или&nbsp;звонка, экран блокировки, подтверждение нового устройства, верификация с&nbsp;распознаванием MyKad, активация, PIN и&nbsp;Face ID. Главная и&nbsp;платежи&nbsp;— следующий план.</p>
-        <p>Это концепт: до&nbsp;пользователей он&nbsp;не&nbsp;дошёл, приложение работает против мока по&nbsp;контракту API. После запуска я&nbsp;бы смотрел, какая доля людей проходит верификацию и&nbsp;активацию до&nbsp;конца, сколько времени проходит до&nbsp;первого перевода и&nbsp;на&nbsp;каком шаге верификации чаще всего бросают.</p>
+        <h2>Что&nbsp;получилось</h2>
+        <p>В&nbsp;приложении работает весь путь: вход и&nbsp;активация, главная, пополнение, переводы, оплата по&nbsp;QR, счета, виртуальная карта, история, профиль и&nbsp;настройки.</p>
+        <p>Это концепт: до&nbsp;пользователей он&nbsp;не&nbsp;дошёл и&nbsp;работает на&nbsp;моке. Проверял в&nbsp;симуляторе iPhone; код общий для&nbsp;iOS и&nbsp;Android, но&nbsp;на&nbsp;Android я&nbsp;его ещё не&nbsp;запускал. Дальше&nbsp;— Android, живая камера на&nbsp;настоящем телефоне и&nbsp;подключение к&nbsp;серверу.</p>
+        <p>После запуска я&nbsp;бы смотрел, какая доля людей доходит до&nbsp;конца активации, сколько времени проходит до&nbsp;первого перевода и&nbsp;на&nbsp;каком шаге чаще всего бросают.</p>
       </section>
     </article>
   </template>
@@ -2147,7 +2065,7 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
   <script src="assets/proto.js?v=20261122-1440"><\/script>
 </body>
 </html>
-`,Gs={"avatar.jpg":{h:200,w:200},"cases/fingular/ahapay.png":{h:920,w:450},"cases/fingular/iter-1.png":{h:1840,w:900},"cases/fingular/iter-2.png":{h:1840,w:900},"cases/fingular/iter-3.png":{h:1840,w:900},"cases/fingular/mvp1-loan.png":{h:1226,w:564},"cases/fingular/mvp1-sign.mp4":{h:1072,poster:`posters/cases-fingular-mvp1-sign.jpg`,w:480},"cases/fingular/mvp2-send.png":{h:1226,w:564},"cases/fingular/mvp2-wallet.png":{h:1226,w:564},"cases/fingular/mvp3-neobank.mp4":{h:1706,poster:`posters/cases-fingular-mvp3-neobank.jpg`,w:786},"cases/fingular/tambadana.png":{h:1840,w:900},"cases/infowatch-hero.jpg":{h:1152,thumb:`thumbs/cases-infowatch-hero.jpg`,w:2048},"cases/infowatch/design-system.png":{h:476,w:902},"cases/infowatch/figma-after.png":{h:438,w:902},"cases/infowatch/figma-before.png":{h:438,w:902},"cases/infowatch/problem.jpg":{h:832,w:1264},"cases/infowatch/review.png":{h:494,w:902},"cases/infowatch/testing.png":{h:452,w:902},"cases/ott/board.jpg":{h:1150,w:1560},"cases/ott/new-filters.jpg":{h:1695,thumb:`thumbs/cases-ott-new-filters.jpg`,w:780},"cases/ott/new-gallery.jpg":{h:1624,w:780},"cases/ott/new-order.jpg":{h:1695,w:780},"cases/ott/new-photo.jpg":{h:1624,w:780},"cases/ott/new-room.jpg":{h:1695,w:780},"cases/ott/new-serp.jpg":{h:1695,thumb:`thumbs/cases-ott-new-serp.jpg`,w:780},"cases/ott/old-filters.jpg":{h:1630,w:750},"cases/ott/old-gallery.jpg":{h:1630,w:750},"cases/ott/old-order.jpg":{h:1630,w:750},"cases/ott/old-photo.jpg":{h:1630,w:750},"cases/ott/old-room.jpg":{h:1630,w:750},"cases/ott/old-serp.jpg":{h:1630,w:750},"cases/rgs-hero.jpg":{h:630,thumb:`thumbs/cases-rgs-hero.jpg`,w:1008},"cases/rgs/cjm.jpg":{h:743,w:695},"cases/rgs/testing-results.jpg":{h:1175,w:680},"cases/synapse/bridge-ui.png":{h:900,w:1460},"cases/synapse/ds-screens.jpg":{h:1196,w:2e3},"cases/synapse/parser-anim.mp4":{h:534,poster:`posters/cases-synapse-parser-anim.jpg`,w:960},"cases/wallet/amount.png":{h:876,thumb:`thumbs/cases-wallet-amount.png`,w:422},"cases/wallet/contact.png":{h:876,w:422},"cases/wallet/home-dark.png":{h:876,thumb:`thumbs/cases-wallet-home-dark.png`,w:422},"cases/wallet/home-light.png":{h:876,thumb:`thumbs/cases-wallet-home-light.png`,w:422},"cases/wallet/login.png":{h:876,thumb:`thumbs/cases-wallet-login.png`,w:422},"cases/wallet/otp.png":{h:876,thumb:`thumbs/cases-wallet-otp.png`,w:422},"cases/wallet/profile-dark.png":{h:876,thumb:`thumbs/cases-wallet-profile-dark.png`,w:422},"cases/wallet/profile-light.png":{h:876,thumb:`thumbs/cases-wallet-profile-light.png`,w:422},"cases/wallet/success.png":{h:876,w:422},"cases/wallet/welcome.png":{h:876,w:422},"experiments/MVP-11.jpg":{h:900,thumb:`thumbs/experiments-MVP-11.jpg`,w:1440},"experiments/anim-2020.mp4":{h:420,poster:`posters/experiments-anim-2020.jpg`,thumb:`thumbs/experiments-anim-2020.jpg`,w:424},"experiments/anim-girl.mp4":{h:420,poster:`posters/experiments-anim-girl.jpg`,thumb:`thumbs/experiments-anim-girl.jpg`,w:398},"experiments/calendar.mp4":{h:798,poster:`posters/experiments-calendar.jpg`,thumb:`thumbs/experiments-calendar.jpg`,w:1280},"experiments/fingular.mp4":{h:1706,poster:`posters/experiments-fingular.jpg`,thumb:`thumbs/experiments-fingular.jpg`,w:786},"experiments/graphic-dollar.mp4":{h:554,poster:`posters/experiments-graphic-dollar.jpg`,thumb:`thumbs/experiments-graphic-dollar.jpg`,w:1280},"experiments/graphic-phone.png":{h:2e3,thumb:`thumbs/experiments-graphic-phone.png`,w:2e3},"experiments/stay-btwn-phone.png":{h:920,thumb:`thumbs/experiments-stay-btwn-phone.png`,w:450},"experiments/synapse-ui.png":{h:900,thumb:`thumbs/experiments-synapse-ui.png`,w:1440},"experiments/wallet-ui.png":{h:920,thumb:`thumbs/experiments-wallet-ui.png`,w:450},"projects/durak-m2.jpg":{h:1e3,thumb:`thumbs/projects-durak-m2.jpg`,w:562},"projects/fingular2/offer-after.jpg":{h:1568,thumb:`thumbs/projects-fingular2-offer-after.jpg`,w:720},"projects/fingular2/offer-before.jpg":{h:1568,w:720},"projects/games/durak-emo.jpg":{h:1298,w:600},"projects/games/durak-emo.mp4":{h:1298,w:600},"projects/games/durak-play.jpg":{h:1298,w:600},"projects/games/durak-play.mp4":{h:1298,w:600},"projects/games/durak-shop.jpg":{h:1298,w:600},"projects/games/durak-shop.mp4":{h:1298,w:600},"projects/games/nardy-league.jpg":{h:1298,w:600},"projects/games/nardy-league.mp4":{h:1298,w:600},"projects/games/poker-emo.jpg":{h:1298,w:600},"projects/games/poker-emo.mp4":{h:1298,w:600},"projects/games/rating-poker.jpg":{h:1298,w:600},"projects/games/rating-poker.mp4":{h:1298,w:600},"projects/nardy-m2.jpg":{h:1e3,thumb:`thumbs/projects-nardy-m2.jpg`,w:562},"projects/poker-m2.jpg":{h:1e3,thumb:`thumbs/projects-poker-m2.jpg`,w:562},"projects/raypay-avatar.png":{h:80,thumb:`thumbs/projects-raypay-avatar.png`,w:80},"projects/raypay-wallet.png":{h:250,thumb:`thumbs/projects-raypay-wallet.png`,w:225},"projects/snagme.mp4":{h:648,poster:`posters/projects-snagme.jpg`,thumb:`thumbs/projects-snagme.jpg`,w:1160}},Ks=new DOMParser().parseFromString(Ws,`text/html`),qs=Gs,Js=e=>[...e.querySelectorAll(`img, video`)];for(let e of[Ks,...[...Ks.querySelectorAll(`template`)].map(e=>e.content)])for(let[t,n]of Js(e).entries()){let r=qs[n.getAttribute(`src`)??``];r&&(n.style.aspectRatio=`auto ${r.w} / ${r.h}`,n.style.setProperty(`--ar`,(r.w/r.h).toFixed(4)),n.setAttribute(`decoding`,`async`),n.tagName===`VIDEO`?(n.removeAttribute(`autoplay`),n.setAttribute(`preload`,`none`),r.poster&&!n.hasAttribute(`poster`)&&n.setAttribute(`poster`,r.poster)):e!==Ks&&n.setAttribute(`loading`,t<4?`eager`:`lazy`))}var Ys=e=>Js(e).map(e=>e.getAttribute(e.tagName===`VIDEO`?`poster`:`src`)??``).filter(Boolean),Xs=Ks.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Zs=e=>{let t=Ks.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},Qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},$s={about:0,product:1,build:2,ui:3},ec={"proto-amount":`cases/wallet/amount.png`,"proto-otp":`cases/wallet/otp.png`,cv:`avatar.jpg`},tc=[`ott`,`wallet`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function nc(e){if(!e)return[];let t=Ks.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var rc=[...Ks.querySelectorAll(`.ui-canvas-world > .uic-card:not([data-archived])`)],ic=!new URLSearchParams(location.search).has(`head`);function ac(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ks.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
+`,Gs={"avatar.jpg":{h:200,w:200},"cases/fingular/ahapay.png":{h:920,w:450},"cases/fingular/iter-1.png":{h:1840,w:900},"cases/fingular/iter-2.png":{h:1840,w:900},"cases/fingular/iter-3.png":{h:1840,w:900},"cases/fingular/mvp1-loan.png":{h:1226,w:564},"cases/fingular/mvp1-sign.mp4":{h:1072,poster:`posters/cases-fingular-mvp1-sign.jpg`,w:480},"cases/fingular/mvp2-send.png":{h:1226,w:564},"cases/fingular/mvp2-wallet.png":{h:1226,w:564},"cases/fingular/mvp3-neobank.mp4":{h:1706,poster:`posters/cases-fingular-mvp3-neobank.jpg`,w:786},"cases/fingular/tambadana.png":{h:1840,w:900},"cases/infowatch-hero.jpg":{h:1152,thumb:`thumbs/cases-infowatch-hero.jpg`,w:2048},"cases/infowatch/design-system.png":{h:476,w:902},"cases/infowatch/figma-after.png":{h:438,w:902},"cases/infowatch/figma-before.png":{h:438,w:902},"cases/infowatch/problem.jpg":{h:832,w:1264},"cases/infowatch/review.png":{h:494,w:902},"cases/infowatch/testing.png":{h:452,w:902},"cases/ott/board.jpg":{h:1150,w:1560},"cases/ott/new-filters.jpg":{h:1695,thumb:`thumbs/cases-ott-new-filters.jpg`,w:780},"cases/ott/new-gallery.jpg":{h:1624,w:780},"cases/ott/new-order.jpg":{h:1695,w:780},"cases/ott/new-photo.jpg":{h:1624,w:780},"cases/ott/new-room.jpg":{h:1695,w:780},"cases/ott/new-serp.jpg":{h:1695,thumb:`thumbs/cases-ott-new-serp.jpg`,w:780},"cases/ott/old-filters.jpg":{h:1630,w:750},"cases/ott/old-gallery.jpg":{h:1630,w:750},"cases/ott/old-order.jpg":{h:1630,w:750},"cases/ott/old-photo.jpg":{h:1630,w:750},"cases/ott/old-room.jpg":{h:1630,w:750},"cases/ott/old-serp.jpg":{h:1630,w:750},"cases/rgs-hero.jpg":{h:630,thumb:`thumbs/cases-rgs-hero.jpg`,w:1008},"cases/rgs/cjm.jpg":{h:743,w:695},"cases/rgs/testing-results.jpg":{h:1175,w:680},"cases/synapse/bridge-ui.png":{h:900,w:1460},"cases/synapse/ds-screens.jpg":{h:1196,w:2e3},"cases/synapse/parser-anim.mp4":{h:534,poster:`posters/cases-synapse-parser-anim.jpg`,w:960},"cases/wallet/activate.jpg":{h:1696,w:780},"cases/wallet/card-frozen.jpg":{h:1696,thumb:`thumbs/cases-wallet-card-frozen.jpg`,w:780},"cases/wallet/card.mp4":{h:1314,poster:`posters/cases-wallet-card.jpg`,w:604},"cases/wallet/details.jpg":{h:1696,w:780},"cases/wallet/home-dark.jpg":{h:1696,w:780},"cases/wallet/home-light.jpg":{h:1696,thumb:`thumbs/cases-wallet-home-light.jpg`,w:780},"cases/wallet/home-light.png":{h:876,thumb:`thumbs/cases-wallet-home-light.png`,w:422},"cases/wallet/login.png":{h:876,thumb:`thumbs/cases-wallet-login.png`,w:422},"cases/wallet/longer.jpg":{h:1688,w:780},"cases/wallet/month.jpg":{h:1696,w:780},"cases/wallet/nomoney.jpg":{h:1688,w:780},"cases/wallet/notqr.jpg":{h:1688,w:780},"cases/wallet/profile-dark.png":{h:876,thumb:`thumbs/cases-wallet-profile-dark.png`,w:422},"cases/wallet/profile-light.png":{h:876,thumb:`thumbs/cases-wallet-profile-light.png`,w:422},"cases/wallet/qr.mp4":{h:1314,poster:`posters/cases-wallet-qr.jpg`,w:604},"cases/wallet/scan.mp4":{h:1314,poster:`posters/cases-wallet-scan.jpg`,w:604},"cases/wallet/send.mp4":{h:1314,poster:`posters/cases-wallet-send.jpg`,w:604},"cases/wallet/showreel.jpg":{h:810,w:1440},"cases/wallet/showreel.mp4":{h:810,w:1440},"cases/wallet/states.jpg":{h:2276,w:2114},"experiments/MVP-11.jpg":{h:900,thumb:`thumbs/experiments-MVP-11.jpg`,w:1440},"experiments/anim-2020.mp4":{h:420,poster:`posters/experiments-anim-2020.jpg`,thumb:`thumbs/experiments-anim-2020.jpg`,w:424},"experiments/anim-girl.mp4":{h:420,poster:`posters/experiments-anim-girl.jpg`,thumb:`thumbs/experiments-anim-girl.jpg`,w:398},"experiments/calendar.mp4":{h:798,poster:`posters/experiments-calendar.jpg`,thumb:`thumbs/experiments-calendar.jpg`,w:1280},"experiments/fingular.mp4":{h:1706,poster:`posters/experiments-fingular.jpg`,thumb:`thumbs/experiments-fingular.jpg`,w:786},"experiments/graphic-dollar.mp4":{h:554,poster:`posters/experiments-graphic-dollar.jpg`,thumb:`thumbs/experiments-graphic-dollar.jpg`,w:1280},"experiments/graphic-phone.png":{h:2e3,thumb:`thumbs/experiments-graphic-phone.png`,w:2e3},"experiments/stay-btwn-phone.png":{h:920,thumb:`thumbs/experiments-stay-btwn-phone.png`,w:450},"experiments/synapse-ui.png":{h:900,thumb:`thumbs/experiments-synapse-ui.png`,w:1440},"experiments/wallet-ui.png":{h:920,thumb:`thumbs/experiments-wallet-ui.png`,w:450},"projects/durak-m2.jpg":{h:1e3,thumb:`thumbs/projects-durak-m2.jpg`,w:562},"projects/fingular2/offer-after.jpg":{h:1568,thumb:`thumbs/projects-fingular2-offer-after.jpg`,w:720},"projects/fingular2/offer-before.jpg":{h:1568,w:720},"projects/games/durak-emo.jpg":{h:1298,w:600},"projects/games/durak-emo.mp4":{h:1298,w:600},"projects/games/durak-play.jpg":{h:1298,w:600},"projects/games/durak-play.mp4":{h:1298,w:600},"projects/games/durak-shop.jpg":{h:1298,w:600},"projects/games/durak-shop.mp4":{h:1298,w:600},"projects/games/nardy-league.jpg":{h:1298,w:600},"projects/games/nardy-league.mp4":{h:1298,w:600},"projects/games/poker-emo.jpg":{h:1298,w:600},"projects/games/poker-emo.mp4":{h:1298,w:600},"projects/games/rating-poker.jpg":{h:1298,w:600},"projects/games/rating-poker.mp4":{h:1298,w:600},"projects/nardy-m2.jpg":{h:1e3,thumb:`thumbs/projects-nardy-m2.jpg`,w:562},"projects/poker-m2.jpg":{h:1e3,thumb:`thumbs/projects-poker-m2.jpg`,w:562},"projects/raypay-avatar.png":{h:80,thumb:`thumbs/projects-raypay-avatar.png`,w:80},"projects/raypay-wallet.png":{h:250,thumb:`thumbs/projects-raypay-wallet.png`,w:225},"projects/snagme.mp4":{h:648,poster:`posters/projects-snagme.jpg`,thumb:`thumbs/projects-snagme.jpg`,w:1160}},Ks=new DOMParser().parseFromString(Ws,`text/html`),qs=Gs,Js=e=>[...e.querySelectorAll(`img, video`)];for(let e of[Ks,...[...Ks.querySelectorAll(`template`)].map(e=>e.content)])for(let[t,n]of Js(e).entries()){let r=qs[n.getAttribute(`src`)??``];r&&(n.style.aspectRatio=`auto ${r.w} / ${r.h}`,n.style.setProperty(`--ar`,(r.w/r.h).toFixed(4)),n.setAttribute(`decoding`,`async`),n.tagName===`VIDEO`?(n.removeAttribute(`autoplay`),n.setAttribute(`preload`,`none`),r.poster&&!n.hasAttribute(`poster`)&&n.setAttribute(`poster`,r.poster)):e!==Ks&&n.setAttribute(`loading`,t<4?`eager`:`lazy`))}var Ys=e=>Js(e).map(e=>e.getAttribute(e.tagName===`VIDEO`?`poster`:`src`)??``).filter(Boolean),Xs=Ks.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Zs=e=>{let t=Ks.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},Qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},$s={about:0,product:1,build:2,ui:3},ec={"proto-amount":`cases/wallet/amount.png`,"proto-otp":`cases/wallet/otp.png`,cv:`avatar.jpg`},tc=[`ott`,`wallet`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function nc(e){if(!e)return[];let t=Ks.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var rc=[...Ks.querySelectorAll(`.ui-canvas-world > .uic-card:not([data-archived])`)],ic=!new URLSearchParams(location.search).has(`head`);function ac(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ks.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
   <section class="bt bt-intro">
     <span class="bt-now"><i></i>сейчас в&nbsp;OneTwoTrip</span>
     <button type="button" class="ab-avatar" data-cell="4.4" data-cell-tall="7" aria-label="Пиксельный я: нажми, чтобы он отреагировал"></button>
