@@ -1359,7 +1359,7 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
 
                 <section class="ca-section">
                   <h2>MVP 2.0&nbsp;— инфраструктура кошелька</h2>
-                  <p>Параллельно с&nbsp;разработкой первого MVP спроектировал MVP 2.0&nbsp;— инфраструктуру кошелька: оплату счетов, переводы DuitNow, пополнения и&nbsp;настройки. Сейчас сценарий тестируется на&nbsp;интерактивном прототипе с&nbsp;реальными пользователями.</p>
+                  <p>Параллельно с&nbsp;разработкой первого MVP спроектировал MVP 2.0&nbsp;— инфраструктуру кошелька: оплату счетов, переводы DuitNow, пополнения и&nbsp;настройки. Сценарий проверяли на&nbsp;интерактивном прототипе с&nbsp;реальными пользователями.</p>
                 </section>
 
                 <figure class="ca-figure">
@@ -1397,16 +1397,16 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
                 <section class="ca-section" data-toc="outcomes">
                   <h2>Итоги</h2>
                   <ul>
-                    <li>MVP 1.0 (кредитная линия)&nbsp;— в&nbsp;разработке за&nbsp;3 месяца.</li>
-                    <li>MVP 2.0 (кошелёк)&nbsp;— на&nbsp;тестировании на&nbsp;интерактивном прототипе с&nbsp;реальными пользователями.</li>
+                    <li>MVP 1.0 (кредитная линия)&nbsp;— передан в&nbsp;разработку за&nbsp;3 месяца.</li>
+                    <li>MVP 2.0 (кошелёк)&nbsp;— спроектирован и&nbsp;проверен на&nbsp;интерактивном прототипе с&nbsp;реальными пользователями.</li>
                     <li>MVP 3.0 (суперапп)&nbsp;— единая архитектура главного экрана зафиксирована.</li>
                     <li>Дизайн-система расширена под&nbsp;мультипродуктовое расширение.</li>
                   </ul>
                 </section>
 
                 <section class="ca-section" data-toc="result">
-                  <h2>Эффект и&nbsp;ожидаемые метрики</h2>
-                  <p>Запуск NeoBank на&nbsp;малайзийском рынке&nbsp;— в&nbsp;ближайшие месяцы. Целевые метрики, которые будем мерить после запуска: конверсия «заявка → выдача кредита», удержание (D7/D30), доля пользователей, использующих более одного продукта.</p>
+                  <h2>Как оценивать результат</h2>
+                  <p>Метрики, по&nbsp;которым стоит судить о&nbsp;NeoBank после запуска: конверсия «заявка → выдача кредита», удержание (D7/D30), доля пользователей, использующих более одного продукта.</p>
                 </section>
               </article>
   </template>
@@ -1660,7 +1660,7 @@ ${[...bs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
       <section class="ca-section">
         <h2>Итог</h2>
         <div class="ca-metrics">
-          <div class="ca-metric"><div class="ca-metric-value">Без&nbsp;просадки</div><div class="ca-metric-label">Цель переезда на&nbsp;новый UI&nbsp;— не&nbsp;просесть на&nbsp;падающем рынке</div></div>
+          <div class="ca-metric"><div class="ca-metric-value">Прототип на&nbsp;коде</div><div class="ca-metric-label">Проверяю гипотезы на&nbsp;сотрудниках до&nbsp;разработки</div></div>
           <div class="ca-metric"><div class="ca-metric-value">10 шагов</div><div class="ca-metric-label">От&nbsp;задачи из&nbsp;бэклога до&nbsp;спеки для&nbsp;разработки&nbsp;— вместе с&nbsp;агентом</div></div>
           <div class="ca-metric"><div class="ca-metric-value">Корнер-кейсы</div><div class="ca-metric-label">Агент находит их в&nbsp;коде и&nbsp;даёт ссылку на&nbsp;каждую находку</div></div>
           <div class="ca-metric"><div class="ca-metric-value">Скилл для&nbsp;дизайнеров</div><div class="ca-metric-label">Ставится копированием папки, работает для&nbsp;отелей, авиа и&nbsp;ж/д</div></div>
