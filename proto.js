@@ -111,7 +111,7 @@
     // nothing is fetched until the video is actually on screen (the canvas holds 9 copies of every card)
     if (v.preload !== 'auto') v.preload = 'none';
     watch(v, (active) => {
-      if (active) { v.preload = 'auto'; if (v.readyState < 2) markPending(v, 'loadeddata'); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (active) { v.preload = 'auto'; if (v.readyState < 2 && !v.poster) markPending(v, 'loadeddata'); /* a poster is shown meanwhile */ const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       else v.pause();
     });
   }
