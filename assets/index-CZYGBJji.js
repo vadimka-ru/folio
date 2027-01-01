@@ -1861,13 +1861,14 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
       <header class="ca-hero ca-brief">
         <div class="cb-crumbs"><span>Концепт</span><span>React Native</span></div>
         <h1 class="cb-statement">Кошелёк AHA</h1>
-        <p class="ca-lede">Нарисовал новый концепт кошелька со&nbsp;всеми состояниями и&nbsp;сам собрал по&nbsp;нему приложение на&nbsp;React Native. Это не&nbsp;прототип для&nbsp;показа, а&nbsp;основа, которую инженеры смогут прочитать и&nbsp;продолжить.</p>
+        <p class="ca-lede">Нарисовал новый концепт кошелька со&nbsp;всеми состояниями и&nbsp;сам собрал по&nbsp;нему приложение на&nbsp;React Native. Это прототип, из&nbsp;которого инженеры могут брать код.</p>
       </header>
 
       <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full"><video src="cases/wallet/showreel.mp4" poster="cases/wallet/showreel.jpg" aria-label="Шоурил AhaPay: пополнение, перевод, оплата по QR, карта, счета и расходы" autoplay loop muted playsinline></video></div></figure>
 
       <section class="ca-section">
         <h2>Итог</h2>
+        <p>Поднял интерфейс кошелька на&nbsp;новый уровень и&nbsp;собрал прототип, который передаёт дизайн в&nbsp;разработку сразу кодом: с&nbsp;анимациями, ошибками и&nbsp;тестами.</p>
         <div class="ca-metrics">
           <div class="ca-metric"><div class="ca-metric-value">~250</div><div class="ca-metric-label">Экранов и&nbsp;состояний в&nbsp;Figma</div></div>
           <div class="ca-metric"><div class="ca-metric-value">79</div><div class="ca-metric-label">Сценариев открываются в&nbsp;приложении сразу, вместе с&nbsp;ошибками</div></div>
@@ -1878,27 +1879,42 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
       <section class="ca-section" data-toc="context">
         <h2>Контекст</h2>
         <p>AHA&nbsp;— электронный кошелёк для&nbsp;Малайзии: баланс в&nbsp;ринггитах, переводы DuitNow, пополнение через FPX, оплата счетов и&nbsp;виртуальная карта.</p>
-        <p><b>Почему сам.</b> Любое визуальное улучшение в&nbsp;продукте упиралось в&nbsp;цену реализации: новую дизайн-систему считали долгой и&nbsp;дорогой, и&nbsp;продукт оставался на&nbsp;старой. Я&nbsp;решил снять этот аргумент: нарисовал новый концепт и&nbsp;сам собрал его в&nbsp;приложение, с&nbsp;тестами и&nbsp;документацией. Чтобы спор шёл не&nbsp;о&nbsp;том, можно ли, а&nbsp;о&nbsp;том, что&nbsp;уже работает.</p>
-        <p><b>Почему React Native.</b> Первую версию я&nbsp;собрал на&nbsp;SwiftUI. Но&nbsp;нынешние приложения AHA написаны на&nbsp;React Native, и&nbsp;новый кошелёк на&nbsp;нём, скорее всего, будет проще встроить. Поэтому я&nbsp;перенёс всё туда, а&nbsp;версия на&nbsp;SwiftUI осталась эталоном: по&nbsp;ней сверял вид и&nbsp;поведение.</p>
+        <p><b>Почему сам.</b> Любое визуальное улучшение упиралось в&nbsp;цену реализации: новую дизайн-систему считали долгой и&nbsp;дорогой, и&nbsp;продукт оставался на&nbsp;старой. Я&nbsp;решил снять этот аргумент и&nbsp;показать новый интерфейс сразу работающим.</p>
+        <p><b>Почему React Native.</b> Первую версию я&nbsp;собрал на&nbsp;SwiftUI. Но нынешние приложения AHA написаны на&nbsp;React Native, и&nbsp;новый кошелёк на&nbsp;нём, скорее всего, будет проще встроить. Поэтому перенёс всё туда.</p>
       </section>
 
-      <section class="ca-section" data-toc="concept" data-toc-label="Концепт">
-        <h2>Концепт</h2>
-        <p>Главная отвечает на&nbsp;первый вопрос&nbsp;— сколько у&nbsp;меня денег&nbsp;— и&nbsp;сразу даёт три действия: пополнить, перевести, оплатить счёт. Траты за&nbsp;месяц собраны в&nbsp;кольцо по&nbsp;категориям. Все экраны есть в&nbsp;светлой и&nbsp;тёмной теме.</p>
+      <section class="ca-section" data-toc="concept" data-toc-label="Было и стало">
+        <h2>Было и&nbsp;стало</h2>
+        <p>Старые экраны тоже рисовал я, на&nbsp;действующей дизайн-системе. Поэтому сравнение честное: дизайнер и&nbsp;задачи те же, изменился интерфейс.</p>
+        <p><b>Главная.</b> Раньше баланс, кнопки и&nbsp;баннер весили одинаково. Теперь первым читается баланс, под&nbsp;ним три действия: пополнить, перевести, оплатить счёт.</p>
+        <p><b>Перевод.</b> Раньше это была одна длинная форма. Теперь один экран&nbsp;— один вопрос: кому, сколько, всё ли верно.</p>
+        <p><b>Карта.</b> Раньше состояние карты сообщала подпись. Теперь его&nbsp;видно по&nbsp;самой карте: замороженная покрывается инеем.</p>
       </section>
       <figure class="ca-figure">
-        <div class="ca-figure-grid ca-figure-grid--3">
+        <div class="ca-figure-grid ca-figure-grid--3 ca-figure-grid--pairs">
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-light.jpg" alt="Главная с балансом"></div>
-            <figcaption>Главная</figcaption>
+            <div class="ca-screen-img ca-screen-img--phone ca-screen-img--android"><img src="cases/wallet/old-home.jpg" alt="Главная на действующей дизайн-системе"></div>
+            <figcaption>Главная · было</figcaption>
           </div>
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-dark.jpg" alt="Главная в тёмной теме"></div>
-            <figcaption>Тёмная тема</figcaption>
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/home-light.jpg" alt="Новая главная с балансом"></div>
+            <figcaption>Главная · стало</figcaption>
           </div>
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/month.jpg" alt="Траты за месяц по категориям"></div>
-            <figcaption>Траты за&nbsp;месяц</figcaption>
+            <div class="ca-screen-img ca-screen-img--phone ca-screen-img--android"><img src="cases/wallet/old-send.jpg" alt="Перевод одной формой на действующей дизайн-системе"></div>
+            <figcaption>Перевод · было</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/amount.jpg" alt="Новый экран суммы перевода"></div>
+            <figcaption>Перевод · стало</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone ca-screen-img--android"><img src="cases/wallet/old-card.jpg" alt="Карта на действующей дизайн-системе"></div>
+            <figcaption>Карта · было</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/card-active.jpg" alt="Новый экран карты"></div>
+            <figcaption>Карта · стало</figcaption>
           </div>
         </div>
       </figure>
@@ -1945,15 +1961,45 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
         </div>
       </figure>
 
+      <section class="ca-section" data-toc="handoff" data-toc-label="От макета до кода">
+        <h2>Один экран: от&nbsp;макета до&nbsp;кода</h2>
+        <p>На&nbsp;переводе не&nbsp;хватает денег. В&nbsp;Figma рядом с&nbsp;макетом стоит заметка, зачем экран такой. В&nbsp;приложении она становится правилом, а&nbsp;правило проверяет тест.</p>
+        <p>По&nbsp;дороге всплыло то, чего в&nbsp;макете не&nbsp;видно: пополнить меньше чем на&nbsp;RM 10 нельзя. Если не&nbsp;хватает пяти ринггитов, кнопка предложит десять. Обычно такое находят уже в&nbsp;разработке.</p>
+      </section>
+      <figure class="ca-figure">
+        <div class="ca-figure-grid ca-figure-grid--2">
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/nomoney.jpg" alt="Макет: не хватает RM 50, кнопка предлагает пополнить"></div>
+            <figcaption>Макет в&nbsp;Figma</figcaption>
+          </div>
+          <div class="ca-screen">
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/app-nomoney.jpg" alt="Тот же экран в приложении на React Native"></div>
+            <figcaption>Приложение</figcaption>
+          </div>
+        </div>
+      </figure>
+      <figure class="ca-figure"><div class="ott-tree"><pre>Figma, заметка у макета
+«Кнопка сразу предлагает пополнить на недостающую сумму»
+
+paymentFlow.ts
+const missing = amount + target.fee - funds.balance;
+return missing &gt; 0 ? { kind: 'notEnough', missing } : null;
+
+// The top-up has a minimum of its own.
+topUpFor = (missing) =&gt; Math.max(missing, FPX_RANGE.minimum);
+
+paymentFlow.test.ts
+✓ offers the missing money, not less than a top-up takes</pre></div></figure>
+
       <section class="ca-section" data-toc="states" data-toc-label="Состояния">
         <h2>Когда что-то&nbsp;идёт не&nbsp;так</h2>
-        <p>Каждый сценарий в&nbsp;Figma&nbsp;— это основной путь, ошибки ввода, сбои и&nbsp;заметки, почему экран такой. Правило одно: не&nbsp;оставлять человека в&nbsp;тупике. Не&nbsp;хватает денег&nbsp;— кнопка предлагает пополнить ровно на&nbsp;недостающую сумму. Банк молчит&nbsp;— просим не&nbsp;отправлять второй раз, чтобы деньги не&nbsp;ушли дважды. QR оказался от&nbsp;Wi-Fi&nbsp;— говорим, какой искать. Под&nbsp;экранами&nbsp;— часть карты состояний для&nbsp;перевода.</p>
+        <p>Правило одно: не&nbsp;оставлять человека в&nbsp;тупике. Номера нет в&nbsp;DuitNow&nbsp;— раньше здесь была только кнопка Got it, теперь два других способа отправить деньги. Банк молчит&nbsp;— просим не&nbsp;отправлять второй раз, чтобы деньги не&nbsp;ушли дважды. QR оказался от&nbsp;Wi-Fi&nbsp;— говорим, какой искать. Ниже&nbsp;— часть карты состояний для&nbsp;перевода.</p>
       </section>
       <figure class="ca-figure">
         <div class="ca-figure-grid ca-figure-grid--3">
           <div class="ca-screen">
-            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/nomoney.jpg" alt="Не хватает RM 50, кнопка предлагает пополнить"></div>
-            <figcaption>Не&nbsp;хватает денег</figcaption>
+            <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/notduitnow.jpg" alt="Номера нет в DuitNow, предложены другие способы"></div>
+            <figcaption>Номера нет в&nbsp;DuitNow</figcaption>
           </div>
           <div class="ca-screen">
             <div class="ca-screen-img ca-screen-img--phone"><img src="cases/wallet/longer.jpg" alt="Ждём ответа банка"></div>
@@ -1968,17 +2014,16 @@ ${[...xs,`--glass-list-lit`].map(e=>`@property ${e}{syntax:'*';inherits:false}`)
       <figure class="ca-figure"><div class="ca-figure-grid ca-figure-grid--full ca-figure-grid--wide"><img src="cases/wallet/states.jpg" alt="Карта состояний перевода в Figma"></div></figure>
 
       <section class="ca-section" data-toc="process" data-toc-label="Как собирал">
-        <h2>Как собирал</h2>
-        <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека → план → сабагенты → тесты → ревью. Каждый план заканчивается зелёными тестами и&nbsp;рабочим приращением, а&nbsp;следующий пишется целиком, только когда готов предыдущий: так он&nbsp;опирается на&nbsp;настоящие интерфейсы, а&nbsp;не&nbsp;на&nbsp;угаданные.</p>
-        <p>Чтобы показать или проверить редкий экран, не&nbsp;нужно до&nbsp;него добираться. Касание тремя пальцами открывает список сценариев: заблокированный номер, нет связи, исчерпан лимит, неизвестный ответ банка.</p>
-        <p>Шоурил в&nbsp;начале кейса тоже собран кодом, из&nbsp;тех же&nbsp;компонентов, что&nbsp;и&nbsp;приложение.</p>
+        <h2>Как&nbsp;собирал</h2>
+        <p>Код писали агенты Claude Code, я&nbsp;вёл процесс: спека → план → сабагенты → тесты → ревью. Следующий план пишется, только когда предыдущий готов и&nbsp;тесты зелёные.</p>
+        <p>Редкий экран не&nbsp;нужно ловить: касание тремя пальцами открывает список сценариев&nbsp;— заблокированный номер, нет связи, исчерпан лимит. Шоурил в&nbsp;начале кейса тоже собран кодом, из&nbsp;тех же компонентов.</p>
       </section>
 
       <section class="ca-section" data-toc="decisions" data-toc-label="Решения">
         <h2>Решения внутри</h2>
-        <p><b>Деньги.</b> Суммы хранятся целым числом сенов, без&nbsp;дробей. У&nbsp;каждой попытки оплаты свой ключ, поэтому повтор не&nbsp;спишет деньги второй раз. Неудачей считается только отказ сервера: закрытая страница банка или обрыв связи ведут к&nbsp;проверке, а&nbsp;не&nbsp;к&nbsp;ошибке.</p>
-        <p><b>Безопасность.</b> PIN для&nbsp;платежа вводится на&nbsp;странице провайдера, приложение его не&nbsp;видит. Фото MyKad не&nbsp;записывается на&nbsp;диск. Номер и&nbsp;CVV карты показываются на&nbsp;30 секунд.</p>
-        <p><b>Мок вместо сервера.</b> Бэкенда для&nbsp;концепта нет, поэтому внутри демо-сборки работает свой, по&nbsp;контракту API: с&nbsp;ошибками, задержками и&nbsp;блокировками. В&nbsp;боевую сборку он&nbsp;попасть не&nbsp;может, это проверяет отдельный скрипт.</p>
+        <p><b>Деньги.</b> У&nbsp;каждой попытки оплаты свой ключ, поэтому повтор не&nbsp;спишет деньги второй раз. Обрыв связи ведёт к&nbsp;проверке платежа, а&nbsp;не&nbsp;к&nbsp;ошибке.</p>
+        <p><b>Безопасность.</b> PIN вводится на&nbsp;странице провайдера, приложение его&nbsp;не&nbsp;видит. Фото MyKad не&nbsp;записывается на&nbsp;диск. Номер и&nbsp;CVV карты показываются на&nbsp;30 секунд.</p>
+        <p><b>Мок вместо сервера.</b> Внутри демо-сборки работает свой сервер по&nbsp;контракту API: с&nbsp;ошибками, задержками и&nbsp;блокировками.</p>
       </section>
 
       <section class="ca-section" data-toc="tests" data-toc-label="Тесты">
@@ -1997,9 +2042,10 @@ Tests:       347 passed, 347 total</pre></div></figure>
 
       <section class="ca-section" data-toc="outcomes">
         <h2>Что&nbsp;получилось</h2>
-        <p>В&nbsp;приложении работает весь путь: вход и&nbsp;активация, главная, пополнение, переводы, оплата по&nbsp;QR, счета, виртуальная карта, история, профиль и&nbsp;настройки.</p>
-        <p>Это концепт: до&nbsp;пользователей он&nbsp;не&nbsp;дошёл и&nbsp;работает на&nbsp;моке. Проверял в&nbsp;симуляторе iPhone; код общий для&nbsp;iOS и&nbsp;Android, но&nbsp;на&nbsp;Android я&nbsp;его ещё не&nbsp;запускал. Дальше&nbsp;— Android, живая камера на&nbsp;настоящем телефоне и&nbsp;подключение к&nbsp;серверу.</p>
-        <p>После запуска я&nbsp;бы смотрел, какая доля людей доходит до&nbsp;конца активации, сколько времени проходит до&nbsp;первого перевода и&nbsp;на&nbsp;каком шаге чаще всего бросают.</p>
+        <p><b>Новый уровень интерфейса.</b> Его не&nbsp;нужно представлять по&nbsp;макетам: можно открыть приложение и&nbsp;пройти перевод. Разговор о&nbsp;новой дизайн-системе начинается с&nbsp;работающего продукта, а&nbsp;не&nbsp;с&nbsp;оценки сроков.</p>
+        <p><b>Прототип как&nbsp;источник для&nbsp;разработки.</b> Обычно разработчик получает картинки и&nbsp;додумывает остальное. Здесь движение, ошибки и&nbsp;правила уже в&nbsp;коде, а&nbsp;стек тот же, что&nbsp;у&nbsp;нынешних приложений AHA.</p>
+        <p><b>Где он&nbsp;сейчас.</b> Работает весь путь: от&nbsp;входа и&nbsp;активации до&nbsp;переводов, оплаты по&nbsp;QR, счетов и&nbsp;карты, в&nbsp;светлой и&nbsp;тёмной теме. В&nbsp;продукт прототип пока не&nbsp;встроен, данные тестовые, проверял в&nbsp;симуляторе iPhone. Дальше&nbsp;— Android, камера на&nbsp;настоящем телефоне и&nbsp;сервер.</p>
+        <p><b>Как&nbsp;понять, что&nbsp;подход работает.</b> Я&nbsp;бы смотрел, сколько вопросов по&nbsp;дизайну остаётся у&nbsp;разработки и&nbsp;как&nbsp;быстро экран доходит до&nbsp;релиза.</p>
       </section>
     </article>
   </template>
@@ -2065,7 +2111,7 @@ Tests:       347 passed, 347 total</pre></div></figure>
   <script src="assets/proto.js?v=20261122-1440"><\/script>
 </body>
 </html>
-`,Gs={"avatar.jpg":{h:200,w:200},"cases/fingular/ahapay.png":{h:920,w:450},"cases/fingular/iter-1.png":{h:1840,w:900},"cases/fingular/iter-2.png":{h:1840,w:900},"cases/fingular/iter-3.png":{h:1840,w:900},"cases/fingular/mvp1-loan.png":{h:1226,w:564},"cases/fingular/mvp1-sign.mp4":{h:1072,poster:`posters/cases-fingular-mvp1-sign.jpg`,w:480},"cases/fingular/mvp2-send.png":{h:1226,w:564},"cases/fingular/mvp2-wallet.png":{h:1226,w:564},"cases/fingular/mvp3-neobank.mp4":{h:1706,poster:`posters/cases-fingular-mvp3-neobank.jpg`,w:786},"cases/fingular/tambadana.png":{h:1840,w:900},"cases/infowatch-hero.jpg":{h:1152,thumb:`thumbs/cases-infowatch-hero.jpg`,w:2048},"cases/infowatch/design-system.png":{h:476,w:902},"cases/infowatch/figma-after.png":{h:438,w:902},"cases/infowatch/figma-before.png":{h:438,w:902},"cases/infowatch/problem.jpg":{h:832,w:1264},"cases/infowatch/review.png":{h:494,w:902},"cases/infowatch/testing.png":{h:452,w:902},"cases/ott/board.jpg":{h:1150,w:1560},"cases/ott/new-filters.jpg":{h:1695,thumb:`thumbs/cases-ott-new-filters.jpg`,w:780},"cases/ott/new-gallery.jpg":{h:1624,w:780},"cases/ott/new-order.jpg":{h:1695,w:780},"cases/ott/new-photo.jpg":{h:1624,w:780},"cases/ott/new-room.jpg":{h:1695,w:780},"cases/ott/new-serp.jpg":{h:1695,thumb:`thumbs/cases-ott-new-serp.jpg`,w:780},"cases/ott/old-filters.jpg":{h:1630,w:750},"cases/ott/old-gallery.jpg":{h:1630,w:750},"cases/ott/old-order.jpg":{h:1630,w:750},"cases/ott/old-photo.jpg":{h:1630,w:750},"cases/ott/old-room.jpg":{h:1630,w:750},"cases/ott/old-serp.jpg":{h:1630,w:750},"cases/rgs-hero.jpg":{h:630,thumb:`thumbs/cases-rgs-hero.jpg`,w:1008},"cases/rgs/cjm.jpg":{h:743,w:695},"cases/rgs/testing-results.jpg":{h:1175,w:680},"cases/synapse/bridge-ui.png":{h:900,w:1460},"cases/synapse/ds-screens.jpg":{h:1196,w:2e3},"cases/synapse/parser-anim.mp4":{h:534,poster:`posters/cases-synapse-parser-anim.jpg`,w:960},"cases/wallet/activate.jpg":{h:1696,w:780},"cases/wallet/card-frozen.jpg":{h:1696,thumb:`thumbs/cases-wallet-card-frozen.jpg`,w:780},"cases/wallet/card.mp4":{h:1314,poster:`posters/cases-wallet-card.jpg`,w:604},"cases/wallet/details.jpg":{h:1696,w:780},"cases/wallet/home-dark.jpg":{h:1696,w:780},"cases/wallet/home-light.jpg":{h:1696,thumb:`thumbs/cases-wallet-home-light.jpg`,w:780},"cases/wallet/home-light.png":{h:876,thumb:`thumbs/cases-wallet-home-light.png`,w:422},"cases/wallet/login.png":{h:876,thumb:`thumbs/cases-wallet-login.png`,w:422},"cases/wallet/longer.jpg":{h:1688,w:780},"cases/wallet/month.jpg":{h:1696,w:780},"cases/wallet/nomoney.jpg":{h:1688,w:780},"cases/wallet/notqr.jpg":{h:1688,w:780},"cases/wallet/profile-dark.png":{h:876,thumb:`thumbs/cases-wallet-profile-dark.png`,w:422},"cases/wallet/profile-light.png":{h:876,thumb:`thumbs/cases-wallet-profile-light.png`,w:422},"cases/wallet/qr.mp4":{h:1314,poster:`posters/cases-wallet-qr.jpg`,w:604},"cases/wallet/scan.mp4":{h:1314,poster:`posters/cases-wallet-scan.jpg`,w:604},"cases/wallet/send.mp4":{h:1314,poster:`posters/cases-wallet-send.jpg`,w:604},"cases/wallet/showreel.jpg":{h:810,w:1440},"cases/wallet/showreel.mp4":{h:810,w:1440},"cases/wallet/states.jpg":{h:2276,w:2114},"experiments/MVP-11.jpg":{h:900,thumb:`thumbs/experiments-MVP-11.jpg`,w:1440},"experiments/anim-2020.mp4":{h:420,poster:`posters/experiments-anim-2020.jpg`,thumb:`thumbs/experiments-anim-2020.jpg`,w:424},"experiments/anim-girl.mp4":{h:420,poster:`posters/experiments-anim-girl.jpg`,thumb:`thumbs/experiments-anim-girl.jpg`,w:398},"experiments/calendar.mp4":{h:798,poster:`posters/experiments-calendar.jpg`,thumb:`thumbs/experiments-calendar.jpg`,w:1280},"experiments/fingular.mp4":{h:1706,poster:`posters/experiments-fingular.jpg`,thumb:`thumbs/experiments-fingular.jpg`,w:786},"experiments/graphic-dollar.mp4":{h:554,poster:`posters/experiments-graphic-dollar.jpg`,thumb:`thumbs/experiments-graphic-dollar.jpg`,w:1280},"experiments/graphic-phone.png":{h:2e3,thumb:`thumbs/experiments-graphic-phone.png`,w:2e3},"experiments/stay-btwn-phone.png":{h:920,thumb:`thumbs/experiments-stay-btwn-phone.png`,w:450},"experiments/synapse-ui.png":{h:900,thumb:`thumbs/experiments-synapse-ui.png`,w:1440},"experiments/wallet-ui.png":{h:920,thumb:`thumbs/experiments-wallet-ui.png`,w:450},"projects/durak-m2.jpg":{h:1e3,thumb:`thumbs/projects-durak-m2.jpg`,w:562},"projects/fingular2/offer-after.jpg":{h:1568,thumb:`thumbs/projects-fingular2-offer-after.jpg`,w:720},"projects/fingular2/offer-before.jpg":{h:1568,w:720},"projects/games/durak-emo.jpg":{h:1298,w:600},"projects/games/durak-emo.mp4":{h:1298,w:600},"projects/games/durak-play.jpg":{h:1298,w:600},"projects/games/durak-play.mp4":{h:1298,w:600},"projects/games/durak-shop.jpg":{h:1298,w:600},"projects/games/durak-shop.mp4":{h:1298,w:600},"projects/games/nardy-league.jpg":{h:1298,w:600},"projects/games/nardy-league.mp4":{h:1298,w:600},"projects/games/poker-emo.jpg":{h:1298,w:600},"projects/games/poker-emo.mp4":{h:1298,w:600},"projects/games/rating-poker.jpg":{h:1298,w:600},"projects/games/rating-poker.mp4":{h:1298,w:600},"projects/nardy-m2.jpg":{h:1e3,thumb:`thumbs/projects-nardy-m2.jpg`,w:562},"projects/poker-m2.jpg":{h:1e3,thumb:`thumbs/projects-poker-m2.jpg`,w:562},"projects/raypay-avatar.png":{h:80,thumb:`thumbs/projects-raypay-avatar.png`,w:80},"projects/raypay-wallet.png":{h:250,thumb:`thumbs/projects-raypay-wallet.png`,w:225},"projects/snagme.mp4":{h:648,poster:`posters/projects-snagme.jpg`,thumb:`thumbs/projects-snagme.jpg`,w:1160}},Ks=new DOMParser().parseFromString(Ws,`text/html`),qs=Gs,Js=e=>[...e.querySelectorAll(`img, video`)];for(let e of[Ks,...[...Ks.querySelectorAll(`template`)].map(e=>e.content)])for(let[t,n]of Js(e).entries()){let r=qs[n.getAttribute(`src`)??``];r&&(n.style.aspectRatio=`auto ${r.w} / ${r.h}`,n.style.setProperty(`--ar`,(r.w/r.h).toFixed(4)),n.setAttribute(`decoding`,`async`),n.tagName===`VIDEO`?(n.removeAttribute(`autoplay`),n.setAttribute(`preload`,`none`),r.poster&&!n.hasAttribute(`poster`)&&n.setAttribute(`poster`,r.poster)):e!==Ks&&n.setAttribute(`loading`,t<4?`eager`:`lazy`))}var Ys=e=>Js(e).map(e=>e.getAttribute(e.tagName===`VIDEO`?`poster`:`src`)??``).filter(Boolean),Xs=Ks.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Zs=e=>{let t=Ks.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},Qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},$s={about:0,product:1,build:2,ui:3},ec={"proto-amount":`cases/wallet/amount.png`,"proto-otp":`cases/wallet/otp.png`,cv:`avatar.jpg`},tc=[`ott`,`wallet`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function nc(e){if(!e)return[];let t=Ks.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var rc=[...Ks.querySelectorAll(`.ui-canvas-world > .uic-card:not([data-archived])`)],ic=!new URLSearchParams(location.search).has(`head`);function ac(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ks.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
+`,Gs={"avatar.jpg":{h:200,w:200},"cases/fingular/ahapay.png":{h:920,w:450},"cases/fingular/iter-1.png":{h:1840,w:900},"cases/fingular/iter-2.png":{h:1840,w:900},"cases/fingular/iter-3.png":{h:1840,w:900},"cases/fingular/mvp1-loan.png":{h:1226,w:564},"cases/fingular/mvp1-sign.mp4":{h:1072,poster:`posters/cases-fingular-mvp1-sign.jpg`,w:480},"cases/fingular/mvp2-send.png":{h:1226,w:564},"cases/fingular/mvp2-wallet.png":{h:1226,w:564},"cases/fingular/mvp3-neobank.mp4":{h:1706,poster:`posters/cases-fingular-mvp3-neobank.jpg`,w:786},"cases/fingular/tambadana.png":{h:1840,w:900},"cases/infowatch-hero.jpg":{h:1152,thumb:`thumbs/cases-infowatch-hero.jpg`,w:2048},"cases/infowatch/design-system.png":{h:476,w:902},"cases/infowatch/figma-after.png":{h:438,w:902},"cases/infowatch/figma-before.png":{h:438,w:902},"cases/infowatch/problem.jpg":{h:832,w:1264},"cases/infowatch/review.png":{h:494,w:902},"cases/infowatch/testing.png":{h:452,w:902},"cases/ott/board.jpg":{h:1150,w:1560},"cases/ott/new-filters.jpg":{h:1695,thumb:`thumbs/cases-ott-new-filters.jpg`,w:780},"cases/ott/new-gallery.jpg":{h:1624,w:780},"cases/ott/new-order.jpg":{h:1695,w:780},"cases/ott/new-photo.jpg":{h:1624,w:780},"cases/ott/new-room.jpg":{h:1695,w:780},"cases/ott/new-serp.jpg":{h:1695,thumb:`thumbs/cases-ott-new-serp.jpg`,w:780},"cases/ott/old-filters.jpg":{h:1630,w:750},"cases/ott/old-gallery.jpg":{h:1630,w:750},"cases/ott/old-order.jpg":{h:1630,w:750},"cases/ott/old-photo.jpg":{h:1630,w:750},"cases/ott/old-room.jpg":{h:1630,w:750},"cases/ott/old-serp.jpg":{h:1630,w:750},"cases/rgs-hero.jpg":{h:630,thumb:`thumbs/cases-rgs-hero.jpg`,w:1008},"cases/rgs/cjm.jpg":{h:743,w:695},"cases/rgs/testing-results.jpg":{h:1175,w:680},"cases/synapse/bridge-ui.png":{h:900,w:1460},"cases/synapse/ds-screens.jpg":{h:1196,w:2e3},"cases/synapse/parser-anim.mp4":{h:534,poster:`posters/cases-synapse-parser-anim.jpg`,w:960},"cases/wallet/activate.jpg":{h:1696,w:780},"cases/wallet/amount.jpg":{h:1696,w:780},"cases/wallet/app-nomoney.jpg":{h:1696,w:780},"cases/wallet/card-active.jpg":{h:1696,w:780},"cases/wallet/card-frozen.jpg":{h:1696,thumb:`thumbs/cases-wallet-card-frozen.jpg`,w:780},"cases/wallet/card.mp4":{h:1314,poster:`posters/cases-wallet-card.jpg`,w:604},"cases/wallet/details.jpg":{h:1696,w:780},"cases/wallet/home-light.jpg":{h:1696,thumb:`thumbs/cases-wallet-home-light.jpg`,w:780},"cases/wallet/home-light.png":{h:876,thumb:`thumbs/cases-wallet-home-light.png`,w:422},"cases/wallet/login.png":{h:876,thumb:`thumbs/cases-wallet-login.png`,w:422},"cases/wallet/longer.jpg":{h:1688,w:780},"cases/wallet/nomoney.jpg":{h:1688,w:780},"cases/wallet/notduitnow.jpg":{h:1688,w:780},"cases/wallet/notqr.jpg":{h:1688,w:780},"cases/wallet/old-card.jpg":{h:1565,w:720},"cases/wallet/old-home.jpg":{h:1565,w:720},"cases/wallet/old-send.jpg":{h:1565,w:720},"cases/wallet/profile-dark.png":{h:876,thumb:`thumbs/cases-wallet-profile-dark.png`,w:422},"cases/wallet/profile-light.png":{h:876,thumb:`thumbs/cases-wallet-profile-light.png`,w:422},"cases/wallet/qr.mp4":{h:1314,poster:`posters/cases-wallet-qr.jpg`,w:604},"cases/wallet/scan.mp4":{h:1314,poster:`posters/cases-wallet-scan.jpg`,w:604},"cases/wallet/send.mp4":{h:1314,poster:`posters/cases-wallet-send.jpg`,w:604},"cases/wallet/showreel.jpg":{h:810,w:1440},"cases/wallet/showreel.mp4":{h:810,w:1440},"cases/wallet/states.jpg":{h:2276,w:2114},"experiments/MVP-11.jpg":{h:900,thumb:`thumbs/experiments-MVP-11.jpg`,w:1440},"experiments/anim-2020.mp4":{h:420,poster:`posters/experiments-anim-2020.jpg`,thumb:`thumbs/experiments-anim-2020.jpg`,w:424},"experiments/anim-girl.mp4":{h:420,poster:`posters/experiments-anim-girl.jpg`,thumb:`thumbs/experiments-anim-girl.jpg`,w:398},"experiments/calendar.mp4":{h:798,poster:`posters/experiments-calendar.jpg`,thumb:`thumbs/experiments-calendar.jpg`,w:1280},"experiments/fingular.mp4":{h:1706,poster:`posters/experiments-fingular.jpg`,thumb:`thumbs/experiments-fingular.jpg`,w:786},"experiments/graphic-dollar.mp4":{h:554,poster:`posters/experiments-graphic-dollar.jpg`,thumb:`thumbs/experiments-graphic-dollar.jpg`,w:1280},"experiments/graphic-phone.png":{h:2e3,thumb:`thumbs/experiments-graphic-phone.png`,w:2e3},"experiments/stay-btwn-phone.png":{h:920,thumb:`thumbs/experiments-stay-btwn-phone.png`,w:450},"experiments/synapse-ui.png":{h:900,thumb:`thumbs/experiments-synapse-ui.png`,w:1440},"experiments/wallet-ui.png":{h:920,thumb:`thumbs/experiments-wallet-ui.png`,w:450},"projects/durak-m2.jpg":{h:1e3,thumb:`thumbs/projects-durak-m2.jpg`,w:562},"projects/fingular2/offer-after.jpg":{h:1568,thumb:`thumbs/projects-fingular2-offer-after.jpg`,w:720},"projects/fingular2/offer-before.jpg":{h:1568,w:720},"projects/games/durak-emo.jpg":{h:1298,w:600},"projects/games/durak-emo.mp4":{h:1298,w:600},"projects/games/durak-play.jpg":{h:1298,w:600},"projects/games/durak-play.mp4":{h:1298,w:600},"projects/games/durak-shop.jpg":{h:1298,w:600},"projects/games/durak-shop.mp4":{h:1298,w:600},"projects/games/nardy-league.jpg":{h:1298,w:600},"projects/games/nardy-league.mp4":{h:1298,w:600},"projects/games/poker-emo.jpg":{h:1298,w:600},"projects/games/poker-emo.mp4":{h:1298,w:600},"projects/games/rating-poker.jpg":{h:1298,w:600},"projects/games/rating-poker.mp4":{h:1298,w:600},"projects/nardy-m2.jpg":{h:1e3,thumb:`thumbs/projects-nardy-m2.jpg`,w:562},"projects/poker-m2.jpg":{h:1e3,thumb:`thumbs/projects-poker-m2.jpg`,w:562},"projects/raypay-avatar.png":{h:80,thumb:`thumbs/projects-raypay-avatar.png`,w:80},"projects/raypay-wallet.png":{h:250,thumb:`thumbs/projects-raypay-wallet.png`,w:225},"projects/snagme.mp4":{h:648,poster:`posters/projects-snagme.jpg`,thumb:`thumbs/projects-snagme.jpg`,w:1160}},Ks=new DOMParser().parseFromString(Ws,`text/html`),qs=Gs,Js=e=>[...e.querySelectorAll(`img, video`)];for(let e of[Ks,...[...Ks.querySelectorAll(`template`)].map(e=>e.content)])for(let[t,n]of Js(e).entries()){let r=qs[n.getAttribute(`src`)??``];r&&(n.style.aspectRatio=`auto ${r.w} / ${r.h}`,n.style.setProperty(`--ar`,(r.w/r.h).toFixed(4)),n.setAttribute(`decoding`,`async`),n.tagName===`VIDEO`?(n.removeAttribute(`autoplay`),n.setAttribute(`preload`,`none`),r.poster&&!n.hasAttribute(`poster`)&&n.setAttribute(`poster`,r.poster)):e!==Ks&&n.setAttribute(`loading`,t<4?`eager`:`lazy`))}var Ys=e=>Js(e).map(e=>e.getAttribute(e.tagName===`VIDEO`?`poster`:`src`)??``).filter(Boolean),Xs=Ks.querySelector(`svg symbol#hand-phrase`)?.parentElement?.outerHTML??``,Zs=e=>{let t=Ks.getElementById(`ui-case-${e===`exp`?`cv`:e}`);if(!t)return``;let n=document.createElement(`div`);return n.appendChild(t.content.cloneNode(!0)),e===`exp`&&n.querySelector(`.vc-group:not(.vc-group--exp)`)?.remove(),n.innerHTML},Qs={about:`Обо мне`,product:`Кейс`,build:`Собрал`,ui:`Шот`},$s={about:0,product:1,build:2,ui:3},ec={"proto-amount":`cases/wallet/amount.png`,"proto-otp":`cases/wallet/otp.png`,cv:`avatar.jpg`},tc=[`ott`,`wallet`,`fingular`,`fingular2`,`synapse`,`infowatch`,`rgs`,`games`,`snagme`];function nc(e){if(!e)return[];let t=Ks.getElementById(`ui-case-${e}`);return t?[...t.content.querySelectorAll(`.cb-crumbs span`)].map(e=>e.textContent.trim()).filter(Boolean):[]}var rc=[...Ks.querySelectorAll(`.ui-canvas-world > .uic-card:not([data-archived])`)],ic=!new URLSearchParams(location.search).has(`head`);function ac(){let e=(e,t,n,r=`section`,i=``)=>`<${r} class="bt ${e}"${i}><div class="bt-txt"><b>${t}</b><span>${n}</span></div></${r}>`,t=`<svg class="bt-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="${[1,.78,.92,.7,.98,.82,.9,.74,1,.8,.94,.72].map((e,t)=>{let n=t/12*Math.PI*2+.2,r=46*e;return`M50 50L${(50+Math.cos(n)*r).toFixed(1)} ${(50+Math.sin(n)*r).toFixed(1)}`}).join(``)}" stroke="#D97757" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,n=e=>Ks.querySelector(`.chrome-pill.socials a[aria-label="${e}"]`)?.getAttribute(`href`)??`#`,r=t.replace(`class="bt-logo"`,`class="bt-mark"`);return`<div class="bento">
   <section class="bt bt-intro">
     <span class="bt-now"><i></i>сейчас в&nbsp;OneTwoTrip</span>
     <button type="button" class="ab-avatar" data-cell="4.4" data-cell-tall="7" aria-label="Пиксельный я: нажми, чтобы он отреагировал"></button>
